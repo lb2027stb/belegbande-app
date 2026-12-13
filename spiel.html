@@ -1,0 +1,1319 @@
+<!doctype html>
+<html lang="de" data-version="3.1">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Die Belegbande · Die doppelte Rechnung</title>
+<meta name="theme-color" content="#051115">
+<meta name="description" content="Zwei Fälle in Berlin-Spandau. Ermittelt auf zwei Handys oder löse den Fall allein.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Belegbande">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Die Belegbande · Die doppelte Rechnung">
+<meta property="og:description" content="Eine Rechnung. Zwei Zahlungen? Entschlüsselt zu zweit oder allein den neuen Kanzleikrimi aus Berlin.">
+<meta property="og:image" content="https://lb2027stb.github.io/belegbande-app/nacht.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vier Katzen am Schreibtisch einer Berliner Kanzlei">
+<link rel="canonical" href="https://lb2027stb.github.io/belegbande-app/">
+<meta property="og:url" content="https://lb2027stb.github.io/belegbande-app/spiel.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="belegbande.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" href="icon-64.png" type="image/png">
+<link rel="preload" href="nacht.webp" as="image" fetchpriority="high">
+<link rel="preload" href="BebasNeue_400Regular.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+
+@font-face{font-family:Bebas;font-display:swap;src:url(BebasNeue_400Regular.ttf)}
+@font-face{font-family:Sans;font-display:swap;src:url(DMSans_400Regular.ttf)}
+@font-face{font-family:Sans;font-display:swap;src:url(DMSans_700Bold.ttf);font-weight:bold}
+@font-face{font-family:Mono;font-display:swap;src:url(DMMono_400Regular.ttf)}
+@font-face{font-family:Hand;font-display:swap;src:url(Caveat_400Regular.ttf)}
+*{box-sizing:border-box} :root{color-scheme:dark;--ink:#071318;--fg:#fff2d6;--gold:#ffbf56;--low:#b6c4c6;--line:#c9dbdf33;--paper:#f6ebd0}
+body{margin:0;background:#071318;color:var(--fg);font:17px/1.48 Sans,Arial,sans-serif;min-height:100svh}
+button,input{font:inherit}button{color:inherit;border:none;border-radius:0;padding:0;cursor:pointer;background:none;touch-action:manipulation;transition:background .16s, color .16s, transform .16s}button:active{transform:scale(.97)}button:focus-visible,summary:focus-visible{outline:3px solid #6acff0;outline-offset:3px}
+button:disabled{opacity:.5;cursor:default} h1,h2,h3,p{margin:0}svg{vertical-align:middle;flex-shrink:0}b{font-weight:bold}
+header{height:85px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 5.3%;position:relative;z-index:3}
+.brand,.controls,.mini,.icon,.main,.row,.disc,.steps,.counter,.line{display:flex;align-items:center}
+.brand{font:25px Bebas;gap:10px;letter-spacing:.04em}
+.brand svg{color:var(--gold);width:32px;height:32px;transform:rotate(-14deg)}
+.controls{gap:10px}.icon{gap:9px;font-size:15px;justify-content:center;min-height:44px;padding:0 16px;border:1px solid #fff3;border-radius:40px;background:#081318b8;backdrop-filter:blur(8px)}
+.icon:hover{background:#304044}.cover{position:relative;min-height:100svh;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;background:#051115}
+.still{position:absolute;inset:0 0 0 33%;overflow:hidden;z-index:-3}
+.still img{width:100%;height:100%;object-fit:cover;object-position:50% 37%;display:block}
+.still:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#051115 0%,rgba(5,17,21,.78) 12%,transparent 42%),linear-gradient(0deg,#051115 0%,#05111526 29%, transparent 65%,#051115a6)}
+.intro{padding:60px 5.3% 82px;margin:auto 0;position:relative;z-index:1;max-width:1700px}
+.mini,.tiny,.steps,.counter{font:14px/1.4 Mono;letter-spacing:.09em;text-transform:uppercase}.mini{color:var(--gold);gap:12px}
+.mini:before{content:'';width:35px;height:2px;background:currentColor}
+h1,h2{font:normal clamp(48px,5.6vw,90px)/.98 Bebas;letter-spacing:.005em}
+h1{font-size:clamp(78px,11.3vw,200px);letter-spacing:-.02em;line-height:.84;margin:34px 0 22px;filter:drop-shadow(0 6px 12px #05111577);transform:skew(-6deg);transform-origin:bottom left}
+h1 span{display:block;font-size:.57em;color:var(--gold);margin-bottom:5px}
+.intro p{max-width:min(440px,44vw);font:normal clamp(18px,1.55vw,24px)/1.44 Sans;text-wrap:pretty;text-shadow:0 1px 9px #000;color:#f8f2e7}
+.main{border-radius:8px;gap:12px;min-height:56px;padding:0 26px;background:var(--gold);color:#191704;font-weight:bold;justify-content:center;box-shadow:0 6px 22px #0002}
+.main:not(:disabled):hover{background:#ffd082;transform:translateY(-2px)}
+.intro .main{margin:32px 0 15px;min-width:249px}
+.counter{color:var(--low);font-size:13px;letter-spacing:.045em;gap:9px}
+.foot{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:0 5.3% 32px;color:#dfded1;font:14px Mono;letter-spacing:.045em;text-transform:uppercase}
+.foot span:last-child{font:24px Hand;text-transform:none;color:var(--gold);transform:rotate(-3deg)}
+.desk{min-height:100svh;background:radial-gradient(ellipse at 70% 31%,#18383caa,transparent 58%),linear-gradient(125deg,#0f232a,#071317 65%)}
+.desk header{border-bottom:1px solid var(--line)}
+.sheet{max-width:1180px;padding:38px 5% 80px;margin:auto;animation:open .36s ease-out}
+.steps{gap:10px;color:var(--gold);margin:0 0 28px}.steps i{width:36px;height:3px;background:#a5c5c751}.steps i.on{background:var(--gold)}
+.steps span{margin-right:12px}
+h2{font-size:clamp(42px,5.1vw,76px)}.desc{color:#d1dcd9;margin:12px 0 26px;max-width:760px;text-wrap:pretty;font-size:18px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,76px);align-items:start}
+.paper{position:relative;background:var(--paper);color:#262c2b;padding:24px 30px 28px;box-shadow:0 14px 35px #0004;font:16px/1.48 Mono}
+.paper:after,.paper:before{background:linear-gradient(135deg,transparent 50%,var(--paper) 50%) 0 0 / 12px 12px,linear-gradient(-135deg,transparent 50%,var(--paper) 50%) 0 0 / 12px 12px;height:7px;content:'';position:absolute;inset:-6px 0 auto}
+.paper:after{inset:auto 0 -6px;transform:rotate(180deg)}
+.paper h3{font:34px Bebas;letter-spacing:.03em}.row,.line{justify-content:space-between;gap:10px}
+.line{border-top:1.6px dashed #1729287a;padding:14px 0 11px;margin-top:12px}
+.ticket{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.ticket button,.voucher{color:inherit;background:#fff9eb88;border:1px solid #0e22243b;font:17px Mono;border-radius:5px;min-height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 12px}
+.ticket button span{font-size:13px;color:#655e52}.ticket .chosen,.ticket button:hover{border-color:#202923;background:#fbc361;color:#181714}
+.sect{font:27px Bebas;letter-spacing:.025em;display:flex;gap:10px;align-items:center}.sect svg{color:var(--gold)}
+.muted{color:var(--low);margin:4px 0 15px;font-size:16px}
+.vouchers{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.voucher{padding:8px 13px;display:block;text-align:left;border-color:#e3ede73b;background:#ffffff09;position:relative;font-size:18px}
+.voucher small{display:block;font:14px Sans;color:#cedeec}
+.voucher:hover,.opt:hover,.cat:hover{border-color:#ffbf56}.voucher.used{color:#b6c6bf99;text-decoration:line-through;background:#0002;border-color:#fff1}
+.used small{color:#abc3b19c}.used:after{content:'✓';right:10px;top:7px;position:absolute;color:#a6e2b9}
+h3{font-size:20px}.prompt{margin:25px 0 13px}
+.action{margin-top:24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.hint{border-bottom:1px dashed #c8d8d6a8;color:var(--low);font-size:16px;padding:6px 0}
+.tip{margin:12px 0 0;padding-left:14px;border-left:2px solid var(--gold);max-width:700px;color:#e5dfcd;font-size:16px}
+[hidden]{display:none!important}.number{font:74px/1 Bebas;letter-spacing:.03em;margin:8px 0 4px}
+.hand{font:30px/1.14 Hand;color:#163f75;transform:rotate(-2deg);padding:10px 0}
+.note{font-size:14px;text-transform:uppercase;letter-spacing:.065em}
+.opt,.cat{border:1px solid #cde2e24d;background:#ffffff05;color:inherit;text-align:left;border-radius:9px;overflow:hidden}
+.opt{padding:17px;text-align:center;font:23px Mono}.opt.chosen,.cat.chosen{border-color:var(--gold);background:#ffbf5617;box-shadow:0 0 0 1px var(--gold);color:var(--gold)}
+#status{color:#ffcb95;margin:14px 0 0}
+.cats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.cat{display:grid;grid-template-columns:110px 1fr;align-items:stretch}
+.cat .face{min-height:136px;background-image:url(plakat.webp);background-size:530% auto;background-position:var(--pos)}
+.cat .testimony{padding:16px;align-self:center;line-height:1.34}.testimony b{display:block;font:29px Bebas;letter-spacing:.025em;color:var(--gold);margin-bottom:3px}
+dialog{background:transparent;border:0;padding:0;max-width:94vw;max-height:92svh;color:var(--fg);overflow:auto}
+dialog::backdrop{background:#010a0be0;backdrop-filter:blur(10px)}
+dialog img{max-width:92vw;max-height:89svh;display:block}
+.close{position:absolute;right:10px;top:12px;width:44px;height:44px;background:#091319dd;border:1px solid #fff5;border-radius:50%}
+.result{padding:36px 32px;background:var(--paper);color:#131e20;max-width:520px;animation:stamp .32s ease-out}
+.stamp{display:inline-block;font:28px/1 Bebas;letter-spacing:.06em;color:#a93421;border:3px double;border-radius:4px;transform:rotate(-5deg);padding:7px 15px;margin-bottom:24px}
+.result h2{font-size:52px}.result p{margin:14px 0 25px}.result .main{width:100%;color:var(--fg);background:#102329}.result .main:hover{background:#21444a}
+.finish{max-width:900px;margin:auto;display:grid;grid-template-columns:1fr 1.26fr;gap:7%;align-items:center;padding:7vh 30px 68px}
+.finish img{width:100%;transform:rotate(-2deg);box-shadow:0 12px 44px #0009}.finish p{margin:12px 0 18px}.finish .mini{margin:0 0 20px}
+.finish .counter{margin:28px 0}
+@keyframes open{from{opacity:0;transform:translateY(12px)}}@keyframes stamp{from{opacity:0;transform:scale(1.09) rotate(-3deg)}}
+@media(max-width:800px){
+header{height:68px;padding:0 5%}.brand{font-size:21px;gap:7px}.brand svg{width:25px;height:25px}.controls{gap:7px}.icon{width:43px;min-height:43px;padding:0}.icon span{display:none}
+.still{position:relative;inset:auto;height:clamp(300px,92vw,49svh);margin-top:-68px;flex:none}
+.still img{object-position:center 36%}
+.still:after{background:linear-gradient(#051115aa,transparent 30%,transparent 60%,#051115)}
+.intro{padding:0 6% 25px;margin:-26px 0 auto}
+h1{font-size:20vw;margin:22px 0 14px;letter-spacing:-.025em}
+h1 span{font-size:.53em;display:inline;margin-right:.06em}
+.intro p{font-size:18px;max-width:540px}.intro .main{min-width:0;width:100%;margin:24px 0 12px}
+.counter{justify-content:center}.mini,.tiny,.steps{font-size:13px}.mini:before{width:23px}
+.foot{font-size:11px;padding:15px 6% 22px;justify-content:center;letter-spacing:.13em}.foot span:last-child{display:none}
+.sheet{padding:23px 5% 48px}.steps{margin-bottom:17px}.desc{font-size:17px;margin:9px 0 24px}
+.cols{grid-template-columns:1fr;gap:25px}.paper{padding:21px 5%}.paper h3{font-size:29px}
+.ticket button{font-size:16px;padding:0 9px}.ticket button span{font-size:12px}.voucher{font-size:17px}.action{gap:17px}.action .main{flex:1;padding:0 14px;font-size:16px}
+.cats{gap:10px;grid-template-columns:1fr}.cat{grid-template-columns:91px 1fr}.cat .face{min-height:102px}.cat .testimony{padding:11px 14px;font-size:16px}.testimony b{font-size:24px}
+.finish{grid-template-columns:1fr;padding:20px 6% 40px;gap:26px}.finish img{width:44%;max-width:220px;margin:0 auto}.finish .counter{justify-content:start}.result{padding:30px 22px}
+}
+@media(max-width:390px){.ticket button{font-size:15px}.voucher{padding:8px}.main{font-size:16px}.paper{padding:17px 4%}.note{font-size:13px}.steps i{width:24px}.steps{gap:8px}.action{gap:11px}.sheet h2{font-size:38px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html {background:#051115}
+body{overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+header{height:calc(80px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}
+.foot,.sheet,.finish{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.brand{white-space:nowrap}.controls .icon{min-width:44px}
+.icon svg{width:20px;height:20px}
+.still{inset:0 0 0 39%;mask-image:none}
+.still img{object-position:center 45%}
+.still:after{background:linear-gradient(90deg,#051115 0%,#05111533 7%,transparent 17%),linear-gradient(0deg,#051115 0%,transparent 32%,transparent 76%,#051115a1)}
+h1{font-size:min(9vw,185px)}
+.intro{padding:42px 5.3% 56px}
+.intro p{max-width:min(430px,35vw)}
+.home-actions{display:flex;align-items:stretch;gap:12px;flex-wrap:wrap;margin:28px 0 16px}
+.intro .main{margin:0;min-width:0}
+.share-btn{display:inline-flex;justify-content:center;align-items:center;gap:10px;border:1px solid #e8f4ec50;background:#ffffff05;color:var(--fg);font-size:16px;border-radius:8px;min-height:54px;padding:0 20px;font-weight:700}
+.share-btn:hover{background:#ffffff14}
+.under{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.install{color:var(--fg);display:flex;align-items:center;font-size:15px;gap:7px;min-height:40px}
+.install:hover,.plain:hover{color:var(--gold)}
+.saved{color:#d8e6e3;font-size:15px;display:flex;align-items:center;gap:9px;min-height:31px;margin-top:8px}
+.plain{font-size:16px;text-decoration:underline;text-underline-offset:4px;padding:10px 0}
+dialog{max-width:min(94vw,720px);border-radius:11px;overscroll-behavior:contain}
+body:has(dialog[open]){overflow:hidden}
+.tool{background:#10252c;width:min(438px,92vw);padding:30px 28px 23px;text-align:center;border:1px solid #eaf5f126;border-radius:12px}
+.tool .close{top:12px;right:13px;width:40px;height:40px}
+.tool h2{font-size:clamp(34px,7vw,44px);margin-top:13px}
+.tool .tiny{color:var(--gold)}
+.tool p{font-size:16px;color:#dfebec;margin:12px 0 15px}
+.tool img.qr{width:min(192px,44vw,32svh);height:auto;margin:17px auto 16px;border-radius:8px;image-rendering:pixelated}
+.tool .main,.tool .share-btn{width:100%;margin:8px 0 0;min-height:48px}
+.tool input{width:100%;color:#e3eaea;background:#08191f;border:1px solid #ffffff3b;padding:12px;border-radius:6px;font-size:16px}
+.tool .feedback{display:block;color:var(--gold);font-size:15px;min-height:22px;padding-top:6px}
+.tool .subtle{font-size:14px;color:#c2d0d0}
+.tool .app-icon{margin:6px auto 12px;width:80px;border-radius:20px}
+.tool details{border-top:1px solid var(--line);padding:12px 2px;text-align:left}
+.tool details p{margin:7px 0 3px}
+.tool summary{cursor:pointer;color:var(--gold);font-weight:bold;font-size:17px;padding:5px 0}
+.tool .plain{color:var(--gold)}
+.action{margin:18px 0 0}.finish .main,.finish .share-btn{width:100%;margin-bottom:10px}.finish .counter{gap:4px;margin:18px 0;font-size:14px;letter-spacing:0;text-transform:none}
+.sheet{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+.result p{font-size:17px}
+@media(min-width:801px) and (max-aspect-ratio: 5/4){
+ .still{inset:0 0 auto 0;height:53svh}.still img{object-position:50% 45%}
+ .still:after{background:linear-gradient(#051115aa,transparent 36%,transparent 57%,#051115 100%)}
+ .intro{padding-top:calc(43svh - 85px);margin:0 auto auto;width:100%}
+ h1 span{display:inline;margin-right:.06em} h1{font-size:14vw}
+ .intro p{max-width:660px}
+}
+@media(min-width:801px) and (min-aspect-ratio:5/4) and (max-width:1110px){
+ .home-actions{gap:9px}.home-actions .main,.home-actions .share-btn{font-size:15px;padding:0 15px;gap:8px}
+ .intro p{max-width:35vw}.intro{padding-right:58%}
+ .controls{gap:7px}.icon{padding:0 14px}
+}
+@media(max-width:800px){
+ header{height:calc(66px + env(safe-area-inset-top));padding-left:4.7%;padding-right:4.7%}
+ .still{inset:auto;margin-top:calc(-66px - env(safe-area-inset-top));height:clamp(235px,min(103vw,49svh),510px)}
+ .still img{object-position:50% 42%}
+ .still:after{background:linear-gradient(#051115b5,transparent 30%,transparent 58%,#051115 99%)}
+ .intro{padding:0 5.5% 8px;margin:-19px 0 auto}
+ h1{font-size:min(20vw,124px);white-space:nowrap;margin:17px 0 11px}
+ .intro p{max-width:540px;font-size:clamp(16px,4.6vw,19px);line-height:1.42}
+ .home-actions{gap:10px;margin:21px 0 10px;display:grid;grid-template-columns:1fr auto}
+ .home-actions .main,.home-actions .share-btn{font-size:16px;min-height:54px;padding:0 14px;gap:8px}
+ .under{justify-content:space-between;gap:5px}.install{font-size:14px}.counter{font-size:13px}
+ .foot{font-size:12px;letter-spacing:.1em;justify-content:center;padding:17px 2% calc(22px + env(safe-area-inset-bottom))}
+ .action{background:#08191df7;position:sticky;bottom:0;padding:13px 5% calc(12px + env(safe-area-inset-bottom));margin:15px -5.56% 0;z-index:2;border-top:1px solid var(--line)}
+ .sheet{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+ .sheet .desc{font-size:16px;margin-bottom:20px}
+ .ticket button,.voucher{min-height:44px}
+ .paper{padding:17px 5% 11px}.line{padding:9px 0;margin-top:8px}
+ .sheet .steps{margin-bottom:12px}.sect{font-size:25px}.muted{margin:3px 0 10px}
+ .finish{padding-top:30px}.finish .counter{justify-content:flex-start}
+ .sheet #status:empty{margin:0}.tool{padding:25px 20px 16px}
+ .sheet .choice-info{font-size:15px}.sheet .steps .act-no{margin-right:auto}
+ .tip,#status{scroll-margin-bottom:110px}
+ .saved{flex-wrap:wrap}
+}
+@media(max-width:375px){
+ .home-actions .main,.home-actions .share-btn{font-size:15px;padding:0 9px;gap:6px}
+ .home-actions svg{width:19px}.foot{letter-spacing:.07em}.brand{font-size:18px}
+ .mini{font-size:12px;letter-spacing:.04em}
+ .ticket button{padding:0 7px}.sheet .steps{letter-spacing:.04em;font-size:12px}
+ .tool{padding:26px 15px 14px}.tool .close{top:8px;right:8px}
+}
+@media(max-width:365px){
+ h1{font-size:19.1vw}.home-actions{gap:7px}.home-actions .main svg{display:none}
+ .home-actions .main,.home-actions .share-btn{padding:0 6px;font-size:14px}
+ .under{gap:3px}.under .counter,.install{font-size:12px;gap:4px}
+ .brand{gap:4px;letter-spacing:0}.controls{gap:4px}header{gap:6px}
+ .sheet .voucher{font-size:15px}.sheet .action .main{font-size:15px;gap:5px;padding:0 6px}
+ .sheet .action .hint{font-size:15px}
+}
+@media(min-width:801px) and (min-aspect-ratio:5/4) and (max-aspect-ratio:17/10){
+ .still{height:min(100%,59vw);top:50%;bottom:auto;transform:translateY(-50%)}
+ .still:after{background:linear-gradient(90deg,#051115 0%,#05111520 7%,transparent 15%),linear-gradient(0deg,#051115,transparent 23%,transparent 77%,#051115)}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .still{position:absolute;inset:0 0 0 43%;margin:0;height:100%}.still:after{background:linear-gradient(90deg,#051115,transparent 48%),linear-gradient(0deg,#051115,transparent 30%)}
+ .intro{margin:0;padding:18px 44% 15px 5%}.intro h1{font-size:11vw}.intro p{font-size:16px}
+ .intro .main,.intro .share-btn{font-size:15px;padding:0 9px}
+}
+@media(display-mode:standalone){.install{display:none}}
+
+</style>
+<style>
+
+/* Berlin, nachts */
+.night,.ndialog{--night:#071317;--mint:#90dfca;--muted:#b7c8c8;--edge:#b5d7d433;--wine:#bd5740;--cream:#fff0d3;--accent:#ffc165;color:var(--cream);font:17px/1.48 Sans,Arial,sans-serif}
+.night{min-height:100svh;isolation:isolate;position:relative;background:var(--night)}
+.night button,.ndialog button,.ndialog a{touch-action:manipulation}
+.nhead,.nhead nav,.ni,.nbrand,.ntag,.ndata,.nstart,.nextras,.nrail,.cast,.nclassic,.castItem,.nprimary,.nsecondary,.nlink,.npair,.nsolvehead,.ntabs,.npair b,.nmonths,.stamphead,.ntime,.nmirror,.pcontrols,.meter,.nsteps,.nperf,.nrole,.ncapt,.roundbtn,.option,.nplay{display:flex;align-items:center}
+.nhead{height:auto;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 22px) 5.3% 20px;gap:14px;z-index:2}
+.nbrand{font:29px/1 Bebas;gap:10px;letter-spacing:.035em;text-shadow:0 1px 5px #000;white-space:nowrap}
+.nbrand svg{color:var(--accent);transform:rotate(-15deg)}
+.nhead nav{gap:10px}
+.ni,.roundbtn,.nplay{justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 15px;border-radius:32px;border:1px solid #fef9eb40;background:#091518b5;font-size:15px;backdrop-filter:blur(14px)}
+.ni:hover,.nsecondary:hover,.nclassic:hover,.nrole:hover,.witness:hover,.option:hover,.keycap:hover,.roundbtn:hover{border-color:var(--accent);background-color:#ffbf5617}
+.launch{display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:#061216}
+.nart{position:absolute;inset:0 0 0 31%;z-index:-1;overflow:hidden}
+.nart img{width:100%;height:100%;object-fit:cover;object-position:49% 45%;display:block}
+.nart:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#061216,#061216c9 8%,transparent 33%),linear-gradient(0deg,#061216,transparent 36%,transparent 76%,#061216a6)}
+.nhero{margin:4.7vh 0 4vh 5.3%;width:min(38vw,505px);animation:noirIn .5s ease-out}
+.over,.ntag,.nsteps,.ncapt,.nclassic small,.paperline,.stamphead,.photoNote{font:13px/1.4 Mono,monospace;text-transform:uppercase;letter-spacing:.09em;color:var(--accent)}
+.ntag{gap:12px;letter-spacing:.14em}
+.ntag i{display:block;width:9px;height:9px;border-radius:50%;background:#ff7052;box-shadow:0 0 0 5px #f6634826}
+.ntag b{width:32px;height:1px;background:currentColor}
+.nhero h1{margin:25px 0 18px;font:normal min(8.7vw,125px)/.87 Bebas;letter-spacing:-.012em;white-space:nowrap;transform:skew(-5deg);filter:drop-shadow(0 5px 16px #04111488)}
+.night em{color:var(--accent);font-style:normal}
+.nhero>p{font-size:clamp(17px,1.42vw,21px);line-height:1.45;color:#fff4e8;max-width:415px;text-wrap:pretty;text-shadow:0 1px 8px #000}
+.ndata{gap:8px;margin:17px 0 26px;color:#c7d7d6;font-size:15px}
+.ndata s{height:13px;width:1px;background:#d9e8e455;margin:0 7px}
+.nprimary,.nsecondary,.option,.nplay{border-radius:8px;justify-content:center;gap:9px;font-weight:bold;min-height:53px;padding:10px 18px;text-decoration:none}
+.nprimary,.nplay{background:var(--accent);color:#161511;border:1px solid #ffd391;box-shadow:0 5px 20px #0002}
+.nprimary:hover:not(:disabled),.nplay:hover{background:#ffda8f}
+.nprimary small{margin-left:auto;font:14px Mono}
+.nsecondary,.option{border:1px solid #e4efe760;background:#0a1a1fcc;color:var(--cream)}
+.wide{width:100%}
+.nstart,.nextras,.nhero>.wide{max-width:432px}
+.nstart{display:grid;grid-template-columns:1.16fr 1fr;gap:12px;margin-top:12px}
+.nextras{justify-content:space-between;flex-wrap:wrap;gap:4px 10px;margin-top:9px}
+.nlink{min-height:42px;font-size:15px;gap:7px;color:var(--muted)}
+.nlink:hover{color:var(--accent)}
+.nrail{justify-content:space-between;padding:16px 5.3% calc(26px + env(safe-area-inset-bottom));gap:22px}
+.nclassic{width:min(432px,38vw);text-align:left;background:#051115ab;border:1px solid var(--edge);border-radius:10px;padding:9px 16px 9px 10px;gap:14px}
+.nclassic img{width:75px;height:58px;object-fit:cover;border-radius:5px}
+.nclassic small{display:block;color:var(--muted);font-size:12px}
+.nclassic strong{font:26px/1.15 Bebas;letter-spacing:.015em}
+.nclassic svg{margin-left:auto}
+.cast{gap:clamp(12px,2.1vw,38px)}.castItem{font:14px Mono;text-transform:uppercase;letter-spacing:.055em;gap:9px;text-shadow:1px 1px 4px #000}
+.nf{display:block;flex:none;width:44px;aspect-ratio:1;border-radius:50%;background:url(zeugen.webp) 0% 0%/201% 201%;border:1px solid #fde3ac69}
+.f1{background-position:100% 0}.f2{background-position:0 100%}.f3{background-position:100% 100%}
+.castItem:hover .nf{border-color:#ffbf56;transform:translateY(-3px)}
+@keyframes noirIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* Die Ermittlungsakte */
+.investigate,.endgame{background:radial-gradient(ellipse at 18% 0%,#18373d,transparent 56%),#061317}
+.investigate .nhead,.endgame .nhead{border-bottom:1px solid var(--edge);background:#05111447}
+.nbody{width:min(90%,1100px);margin:0 auto;padding:clamp(22px,4vh,56px) 0 calc(32px + env(safe-area-inset-bottom))}
+.nsteps{gap:24px}.nsteps>div{display:flex;gap:6px;max-width:200px;flex:1}
+.nsteps i{height:3px;background:#e8fafa35;flex:1}
+.nsteps .lit{background:var(--accent)}.nsteps .past{background:var(--mint)}
+.night h2,.ndialog h2{font:normal clamp(48px,5vw,77px)/.98 Bebas;letter-spacing:0;margin:13px 0 8px}
+.nquestion{font-size:clamp(18px,1.7vw,23px);color:#f3f5ef;text-wrap:pretty}
+.investgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start;gap:5%;margin-top:27px}
+.ntabs,.npair{border-bottom:1px solid var(--edge);height:45px}
+.ntabs button,.npair b{display:flex;justify-content:center;align-items:center;gap:8px;font-size:17px;font-weight:bold;color:var(--muted);height:100%;flex:1;border-bottom:3px solid transparent}
+.ntabs button.sel,.npair b{color:var(--accent);border-bottom-color:currentColor}
+.npair b{flex:none;padding-right:15px}.npair{justify-content:space-between}
+.instruct,.nsub,.ncapt{color:var(--muted)}
+.instruct{margin:14px 0 18px;line-height:1.4;min-height:2.8em;font-size:16px}
+.nsub{margin-top:14px;font-size:15px;line-height:1.44}
+#object{animation:noirIn .26s ease-out}
+.nscene{position:relative;border-radius:12px;box-shadow:0 8px 26px #0004}
+.nscene img{object-fit:cover;display:block;width:100%;aspect-ratio:1.5;border-radius:inherit}
+.spot{position:absolute;width:44%;height:46%;display:grid;place-items:center}
+.spot0{top:3%;left:5%}.spot1{right:3%;top:0}.spot2{bottom:1%;left:0}.spot3{right:4%;bottom:3%}
+.spot span{display:grid;place-items:center;width:39px;height:39px;color:#fff6e2;font:18px Mono;border:1.5px solid var(--accent);background:#071418db;border-radius:50%;animation:pulse 2.4s infinite}
+.spot.found span{background:#123e35;color:var(--mint);border-color:var(--mint);animation:none}
+.spot:hover span{color:#141313;background:var(--accent);animation:none}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px #ffcd8e30}60%{box-shadow:0 0 0 12px #fff3d300}}
+.ncapt{justify-content:space-between;margin-top:12px;font-size:12px;letter-spacing:.04em}
+.nsolve{background:linear-gradient(130deg,#142c32,#0d2026);border-radius:14px;border:1px solid var(--edge);padding:20px clamp(20px,2.2vw,32px) 25px;box-shadow:0 15px 48px #0002}
+.nsolvehead{justify-content:space-between;margin-bottom:12px}
+.nsolvehead .nlink{color:var(--accent)}
+.nsolvehead .over{color:var(--muted)}
+.nchoices{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.option,.keycap{background:#07191ec9;border:1px solid #cde1e44f;font:22px Mono;border-radius:7px;min-height:58px}
+.option.chosen{color:var(--accent);background:#ffbf5614;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+#problem{color:#ffb49a;font-size:16px;line-height:1.38;margin-top:14px}
+#problem:empty{margin:0}
+.nsolve>.nprimary{margin-top:21px}
+.nsolve .nsub{text-align:center}
+.npaper{background:linear-gradient(110deg,#fffae8,#efe2c2);border-radius:5px;color:#252924;box-shadow:0 10px 36px #0004;padding:22px 26px;--rule:#63533769}
+.npaper .over,.paperline{color:#773d27;border-bottom:1px dashed var(--rule);padding-bottom:13px;margin:0}
+.paperline{padding:14px 0 0;border:0;text-transform:none;font-size:14px;letter-spacing:0}
+.nentry,.ntime,.journal{border-bottom:1px solid var(--rule)}
+.nentry summary,.ntime,.journal,.stamphead{display:flex;align-items:center;justify-content:space-between;min-height:55px;gap:10px}
+.nentry summary{cursor:pointer;list-style:none;font-size:17px}
+.nentry summary::-webkit-details-marker{display:none}
+.nentry summary span{margin-left:auto;font:17px Mono}
+.nentry summary b,.journal b{font:17px Mono;color:#97432b}
+.nentry[open] svg{transform:rotate(90deg)}
+.nentry>div{padding-bottom:12px;color:#553b27}
+.nmonths{justify-content:space-between;margin:20px 0;font:23px Sans}
+.roundbtn{padding:0;background:transparent;border-color:currentColor}
+.glyphs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.glyphs>div{text-align:center;border-radius:6px;padding:11px 1px;border:1px solid var(--rule)}
+.glyphs b,.glyphs small{display:block;margin-top:5px}.glyphs b{font:27px Mono;color:#80381f}
+.stamphead{color:#774333;letter-spacing:.03em;min-height:44px}
+.ntime{font:19px Mono}.ntime b{font-weight:400}.ntime i{display:inline-block;width:11px;height:11px;border-radius:50%;background:#a34a24;margin-right:3px}
+.journal{display:grid;grid-template-columns:auto auto 1fr;font:16px Mono}.journal>span:last-child{text-align:right;font:16px Sans}
+
+
+.uvbox,.alignbox,.photo,.player{border-radius:11px;padding:21px;background:#0c1a21;border:1px solid #cfe7f43d}
+.uvbox{background:#16162d}.uvbox .over{color:#cdb6ff}
+.uvdoc,.alignview{position:relative;overflow:hidden;height:clamp(147px,17vw,208px);margin:18px 0;border-radius:4px}
+.uvdoc{background:radial-gradient(ellipse at var(--beam) 50%,#a08bff 0%,#693bdb 12%,#413088 27%,#2d2751 35%,#241f3f 50%)}
+.hatch,.alignview{background-image:repeating-linear-gradient(20deg,#ffffff17 0px,transparent 1px,transparent 4px)}
+.hatch{position:absolute;inset:0}
+.uvhidden{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);mask-image:linear-gradient(90deg,transparent calc(var(--beam) - 25%),black calc(var(--beam) - 10%),black calc(var(--beam) + 10%),transparent calc(var(--beam) + 25%));-webkit-mask-image:linear-gradient(90deg,transparent calc(var(--beam) - 25%),black calc(var(--beam) - 10%),black calc(var(--beam) + 10%),transparent calc(var(--beam) + 25%));color:#97ffed;filter:drop-shadow(0 1px 5px #1e0e54)}
+.uvhidden span{display:grid;place-content:center;justify-items:center;gap:4px;font:18px Mono}
+.uvhidden span:last-child{font-size:30px}
+.uvhidden small{font-size:15px}
+.meter{gap:16px;justify-content:space-between;font-size:15px;min-height:44px}
+.night input[type=range]{accent-color:var(--accent);height:34px;cursor:grab;min-width:0;width:62%;margin:0;touch-action:pan-y}
+.uvbox input[type=range]{accent-color:#c3aaff}
+#scanReport,#aligned,.listening{font:14px/1.35 Mono;text-align:center;margin:10px 0 0;color:var(--mint)}
+.pinbox,.pad{display:grid;gap:7px;grid-template-columns:repeat(3,1fr)}
+.pinbox{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:16px;font:27px Mono}
+.pinbox span{flex:1;text-align:center;border-radius:6px;background:#030f12;color:var(--mint);border-bottom:2px solid #79ecbf7a;padding:8px 0}
+.pinbox b{font-weight:400}.pinbox i{font-style:normal;color:var(--muted)}
+.keycap{min-height:47px;font-size:20px}
+.player{background:linear-gradient(135deg,#32424a,#121e25);border:1px solid #ffffff47}
+.cassette{position:relative;border:8px solid #121619;border-radius:11px;max-width:320px;margin:18px auto 16px;aspect-ratio:2.27;background:linear-gradient(#eadabb 0 18%,#ca572e 18% 24%,#de9338 24% 29%,#edcb79 29% 33%,#202322 33% 79%,#e4d7b6 79%);display:grid;place-items:center;box-shadow:0 6px 12px #0006;transform:rotate(-1.5deg)}
+.cassette:after{content:'';position:absolute;bottom:2px;left:34%;right:34%;height:9%;background:repeating-linear-gradient(90deg,#121616 0 2%,transparent 2% 5%)}
+.casswindow{display:flex;align-items:center;justify-content:space-between;width:82%;background:#090f10;color:#fce1bb;font:22px Mono;border-radius:40px;padding:4px}
+.casswindow i{display:block;width:24%;aspect-ratio:1;border-radius:50%;border:5px solid #484745;background:radial-gradient(circle,#111 0 20%,transparent 21% 45%,#e6d9bf 46% 65%,#131716 66%),repeating-conic-gradient(#101516 0 38deg,#fbeed3 39deg 60deg)}
+.turn i{animation:wind 1.7s linear infinite}
+@keyframes wind{to{transform:rotate(360deg)}}
+.pcontrols{gap:12px}.pcontrols .nplay{border-radius:50%;padding:0;min-height:44px}
+.pcontrols output{font:17px Mono}
+.protocol,.nlog details{margin-top:7px;border-bottom:1px solid var(--edge);font-size:16px}
+.protocol summary,.nlog summary{padding:10px 0;cursor:pointer;color:var(--accent)}
+.protocol p{font:15px/1.7 Mono;padding-bottom:12px}
+.nwitness{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.witness{position:relative;display:grid;align-items:center;grid-template-columns:1fr auto;text-align:left;background:#102229;border:1px solid var(--edge);border-radius:11px;overflow:hidden;padding-bottom:12px}
+.witness .nf{grid-column:span 2;width:100%;border:0;border-radius:0;aspect-ratio:1.55;background-size:201% 311%;margin-bottom:10px}
+.witness .f0{background-position:0 10%}.witness .f1{background-position:100% 10%}.witness .f2{background-position:0 92%}.witness .f3{background-position:100% 92%}
+.witness>span:nth-child(2){font:26px Bebas;padding:0 12px}.witness small{display:block;color:var(--muted);font:14px Sans}
+.witness svg{color:var(--accent);margin-right:15px}
+.slotrow,.photoSeats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:7px 0 14px}
+.slot{display:grid;justify-items:center;border:1px dashed #e6debf75;border-radius:8px;align-content:center;min-height:109px;gap:4px;background:#04121561}
+.slot span:first-child{color:var(--accent);font:14px Mono}
+.slot b{font-size:13px}.slot i{font:32px Mono}
+.option.seat{font:bold 16px Sans;min-height:47px;padding:6px 4px}
+.seat .nf{width:32px}
+.photo{background:repeating-linear-gradient(0deg,#030d1180 0 1px,#172c3266 1px 4px),linear-gradient(125deg,#526668,#17262b)}
+.photoSeats{gap:0;margin:20px 0 24px}
+.photoSeats span{display:grid;justify-items:center;gap:10px}
+.photoSeats small{font:14px Mono}.photoSeats i{width:62%;aspect-ratio:.86;position:relative;display:block;background:linear-gradient(180deg,#829497 0 50%,#192e33 50% 56%,#5f777d 56% 77%,#1d3034 77% 84%,transparent 84%);border-radius:20% 20% 0 0;box-shadow:inset 4px 0 #91a1a1,inset -4px 0 #91a1a1}
+.chair b{font:28px/1 Sans;position:absolute;top:56%;left:50%;transform:translate(-50%,-50%);color:white;text-shadow:0 1px 3px #000}
+.nmirror{justify-content:space-between;gap:6px}.nmirror .nsecondary{min-height:44px;padding:6px 12px;font-size:15px}
+.alignview{background-color:#b8d4cd;color:#152e30;background-image:repeating-linear-gradient(0deg,#44605533 0 1px,transparent 1px 18px),repeating-linear-gradient(90deg,#44605533 0 1px,transparent 1px 18px)}
+.reg{position:absolute;top:45%;left:52%;border:2px solid #054453;width:36px;height:36px;transform:translate(-50%,-50%);border-radius:50%;color:#054453}
+.reg:before,.reg:after{content:'';position:absolute;height:2px;background:currentColor;top:calc(50% - 1px);left:-9px;right:-9px}.reg:after{transform:rotate(90deg)}
+.overlay{position:absolute;inset:0;background:#f2637757;border:2px dashed #ab3543;transform:translate(var(--dx),var(--dy))}
+.overlay .reg{border-color:#b01331;color:#b01331}
+.marktext{position:absolute;inset:0;display:none;background:#f8dfbf;place-content:center;justify-items:center;text-align:center;gap:4px;font:16px Mono;color:#661729}
+.marktext b{font:54px/1 Bebas}.match .marktext{display:grid;animation:noirIn .3s ease-out}
+.nreport{font-size:16px;margin-bottom:14px}.nreport .nchoices{margin-top:7px}
+.nreport .option{min-height:46px;font:bold 15px Sans;padding:6px 4px}
+
+
+/* Case files and outro */
+.ndialog{padding:34px 30px 26px;background:radial-gradient(ellipse at 86% 20%,#213e41,transparent 58%),#0d2026;border:1px solid #ffffff36;border-radius:12px;width:min(92vw,474px)}
+.ndialog h2{font-size:clamp(35px,8vw,48px);margin:18px 0}
+.ndialog h3{font-size:18px;color:var(--accent);margin-top:16px}
+.ndialog p{margin:8px 0 17px;color:#e2eeeb}
+.ndialog .fine{font-size:14px;color:#c1cece;line-height:1.42}
+.ndialog .wide{margin:12px 0 0}.ndialog .nlink{margin:6px auto 0}
+.ndialog .npaper{padding:17px;margin:15px 0}
+.ndialog .npaper p{color:#342c23;margin:10px 0 0}
+.ink{font:29px/1.05 Hand,cursive;color:#19415e}
+.nfragment{width:100%;height:160px;background:url(tatort.webp) 0% 0%/202% auto;border-radius:8px}
+.part0{background-position:0 12%}.part1{background-position:100% 9%}.part2{background-position:0 94%}.part3{background-position:100% 89%}
+.nrole{width:100%;padding:14px 12px;border:1px solid var(--edge);margin-top:12px;gap:14px;text-align:left;background:#06151a85;border-radius:9px}
+.nrole b,.nrole small{display:block}.nrole b{color:var(--accent);font:26px Bebas}.nrole small{font-size:15px;line-height:1.32;color:#d4e5e3}.nrole svg:last-child{margin-left:auto}
+.nrole .roleicon{color:var(--accent)}
+.nqr{display:grid;grid-template-columns:42% 1fr;gap:13px;align-items:center;margin-bottom:12px}
+.nqr img{width:100%;aspect-ratio:1;border-radius:8px}.nqr>div{min-width:0}
+.nqr .wide{font-size:15px;min-height:44px;padding:8px;margin:0 0 7px}
+.nqr input,.ndialog textarea{display:block;width:100%;min-width:0;background:#06151a;color:#c1d9d4;font:16px Sans;padding:9px;border-radius:7px;border:1px solid var(--edge)}
+.nqr .feedback{display:block;color:var(--mint);font-size:14px}
+.nlog{margin-bottom:20px}.ndialog textarea{margin-top:6px;resize:vertical}
+.catdlg .big{width:min(190px,42vw);margin:10px auto 18px}
+.catdlg .quote{font-size:19px}
+.resolved .over{color:var(--mint)}
+.nfinish{width:min(92%,1130px);display:grid;grid-template-columns:1.1fr 1fr;gap:6%;margin:auto;align-items:center;min-height:calc(95svh - 90px);padding:36px 0 calc(32px + env(safe-area-inset-bottom))}
+.epilogue{background:#ffefd2;padding:12px 12px 19px;transform:rotate(-2.2deg);box-shadow:0 17px 38px #0006}
+.epilogue img{width:100%;height:auto;aspect-ratio:1360/907;display:block}
+.photoNote{font:26px Hand;color:#283736;text-transform:none;text-align:center;margin:10px 0 0;letter-spacing:0}
+.nfinish p{margin-top:18px;color:#e0e9e9}.nfinish .ink{color:var(--accent);font-size:34px}
+.nperf{margin:20px 0;padding:14px 0;border-block:1px solid var(--edge);gap:14px;color:var(--mint)}
+.nperf small{display:block;color:var(--muted);font:14px Mono;margin-top:3px}
+.rewardpic{width:min(100%,36svh);height:auto;aspect-ratio:4/5;margin:auto;display:block}
+@media(min-width:901px) and (max-aspect-ratio: 1.65){
+ .nart{inset:0 0 0 35%;height:46vw;top:48%;transform:translateY(-50%)}
+ .nart:after{background:linear-gradient(90deg,#061216,transparent 18%),linear-gradient(0deg,#061216, transparent 26%,transparent 74%,#061216)}
+ .nhero{width:36vw}.nhero h1{font-size:7.7vw}
+ .nstart>*{font-size:16px;padding:8px}
+}
+@media(min-width:901px) and (max-width:1120px){
+ .castItem{font-size:12px}.castItem .nf{width:36px}.cast{gap:12px}.nstart>*{font-size:15px;padding-inline:5px}
+ .nhero h1{font-size:7.7vw}.witness small{font-size:12px}.nsolvehead .over{font-size:12px}
+}
+@media(max-width:900px){
+ .launch{display:block}
+ .nhead{padding:calc(12px + env(safe-area-inset-top)) 5% 10px}
+ .nhead nav{gap:7px}.ni{width:43px;min-width:43px;padding:0}.ni span{display:none}
+ .nbrand{font-size:24px;gap:8px}
+ .nbrand svg{width:26px}
+ .launch .nhead{position:absolute;inset:0 0 auto}
+ .nart{position:relative;inset:auto;width:100%;height:calc(clamp(248px,min(80vw,47svh),535px) + env(safe-area-inset-top));padding-top:calc(min(5vw,25px) + env(safe-area-inset-top))}
+ .nart img{object-position:center 45%}
+ .nart:after{background:linear-gradient(180deg,#061216 6%,transparent 34%,transparent 62%,#061216 100%)}
+ .nhero,.nrail{position:relative;width:min(89%,590px);margin:0 auto}
+ .nhero{margin-top:-22px}
+ .ntag{font-size:12px;gap:10px;letter-spacing:.1em}
+ .nhero h1{font-size:clamp(56px,17vw,92px);line-height:.89;margin:15px 0 13px}
+ .nhero>p{font-size:clamp(16px,4.4vw,19px);line-height:1.38;max-width:525px}
+ .ndata{font-size:14px;margin:13px 0 17px}
+ .nhero>.wide,.nextras,.nstart{max-width:none}
+ .nstart{gap:9px;margin-top:9px}
+ .nstart>*{font-size:16px;padding:9px 5px}
+ .nextras{margin:5px 0 0}
+ .nlink{font-size:14px}
+ .nrail{display:block;padding:12px 0 calc(20px + env(safe-area-inset-bottom))}
+ .nclassic{width:100%;padding:8px 12px 8px 8px;background:#102127}
+ .nclassic img{width:67px;height:53px}.nclassic strong{font-size:23px}
+ .cast{margin-top:20px;justify-content:space-evenly}
+ .castItem{flex-direction:column;gap:6px;font-size:12px}
+ .castItem .nf{width:50px}
+ .investgrid,.nfinish{grid-template-columns:minmax(0,1fr);gap:17px;margin-top:14px}
+ .nbody{width:min(90%,590px);padding-top:18px}.nsteps{font-size:12px;gap:16px}
+ .night h2{font-size:clamp(40px,11vw,62px);margin:11px 0 5px}
+ .nquestion{font-size:18px;line-height:1.33}
+ .instruct{font-size:15px;min-height:0;margin:12px 0}
+ .nsolve{padding:11px 16px 16px}.nsolvehead{margin-bottom:8px}
+ .nsolve>.nprimary{margin-top:14px;min-height:49px}.nsub{font-size:14px;margin-top:10px}
+ .option{min-height:46px;font-size:19px}
+ .keycap{min-height:44px}.nsolvehead .over{font-size:12px;letter-spacing:.05em}
+ .nfinish{width:min(88%,510px);margin:0 auto;padding-top:25px;gap:26px}
+ .nfinish .epilogue{width:92%;margin:auto;padding:7px}.photoNote{font-size:21px;margin:5px 0}
+ .nfinish p{font-size:16px;margin-top:12px}
+ .ndialog{padding:26px 20px 20px;font-size:16px}
+ .ndialog .over{font-size:12px;letter-spacing:.055em;padding-right:24px}
+ .nfragment{height:135px}.nclassic small,.ncapt{font-size:11px}
+ .npaper{padding:19px 16px}
+ .nentry summary,.journal,.journal>span:last-child,.journal b{font-size:15px;gap:6px}
+ .nentry summary span,.nentry summary b{font-size:15px}.nentry summary svg{width:15px}
+ .npaper .over,.uvbox .over,.photo .over,.alignbox .over,.player .over{font-size:12px;letter-spacing:.045em}
+ .photo,.alignbox,.uvbox,.player{padding:16px}
+ .photoSeats small{font-size:11px;letter-spacing:-.03em}
+ .pcontrols{gap:9px}.pcontrols output{font-size:15px}
+ .meter{gap:8px;font-size:14px}
+ .nwitness{gap:9px}.witness .nf{aspect-ratio:1.28;background-size:201% 257%}
+ .witness>span:nth-child(2){font-size:23px;padding:0 9px}.witness svg{margin-right:9px;width:17px}.witness small{font-size:12px}
+ .spot span{height:33px;width:33px;font-size:16px}
+}
+@media(max-width:370px){
+ .nhead{gap:4px;padding-inline:4%}.nbrand{font-size:20px;gap:6px}.nbrand svg{width:21px}
+ .nhead nav{gap:5px}.ni{min-width:40px;width:40px;min-height:41px}
+ .nstart>*{font-size:14px;gap:5px}.nlink{font-size:13px}
+ .nstart svg{width:17px}.nclassic small{letter-spacing:.025em}
+ .nsolve{padding-inline:12px}.nsolvehead .over{font-size:11px}.photo{padding:12px}
+ .photoSeats small{font-size:10px}.nmirror .nsecondary{font-size:13px;gap:4px;padding:5px}
+ .nqr{grid-template-columns:1fr}.nqr img{width:118px;margin:auto}
+ .nentry summary,.nentry summary span,.nentry summary b,.journal,.journal b,.journal>span:last-child{font-size:13px}
+ .over{font-size:12px}.nreport .option{font-size:14px}
+ .witness small{font-size:11px}.witness svg{margin-right:5px}
+}
+
+
+</style>
+</head>
+<body><main id="app"><noscript>Bitte aktiviere JavaScript, um die Belegbande zu spielen.</noscript></main>
+<dialog id="pop"></dialog>
+<script>
+'use strict';
+// All monetary values in cents. Keep these IDs stable for shared links and local saves.
+const FILES=[
+  {id:1, missing:5, clock:18, culprit:1, other:3, paper:3570},
+  {id:2, missing:7, clock:32, culprit:0, other:1, paper:5710},
+  {id:3, missing:3, clock:41, culprit:3, other:0, paper:2720}
+];
+const tape=[14850,3720,20000,1995,125000,8640,31200,4725];
+const names=['Succi','Luzi','Fenri','Simba'];
+const faces=['3% 35%','28% 35%','60.8% 26.4%','93% 32%'];
+const money=n=>(n/100).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2});
+const time=n=>'21:'+String(n).padStart(2,'0');
+function makeCase(idx){
+  const {id,missing,clock,culprit,other,paper:split1}=FILES[idx];
+  const split2=tape[0]-split1;
+  const witness=[0,1,3].find(v=>v!==culprit&&v!==other);
+  const owner=['Bürobedarf','Kurier','Schlüsseldienst','Kabel','Bürostuhl','Druckertoner','Regal','Kaffeerösterei'][missing];
+  const slips=[['Bürostuhl',125000],['Papier',split1],['Kabel',1995],['Regal',31200],['Kurier',3720],['Schlüssel',20000],['Kaffee',4725],['Ordner',split2],['Druckertoner',8640]].filter(a=>a[1]!==tape[missing]);
+  const times=[clock+7,clock-7,clock+14,clock];
+  const statements=[];
+  statements[witness]=names[culprit]+' war am Scanner.';
+  statements[culprit]=names[other]+' war am Scanner.';
+  statements[2]='Ich hatte nur die Rechenrolle im Maul.';
+  statements[other]=names[culprit]+' lügt.';
+  return {id,missing,clock,culprit,other,witness,owner,split1,split2,slips,
+    times:times.slice(idx).concat(times.slice(0,idx)),statements};
+}
+if(typeof module!=='undefined') module.exports={makeCase,tape,names,FILES};
+
+</script>
+<script>
+'use strict';
+const baseUrl=document.querySelector('meta[property="og:url"]').content;
+const linkTo=idx=>baseUrl+'#fall-'+FILES[idx].id;
+const fileFromURL=()=>Math.max(0,FILES.findIndex(f=>location.hash==='#fall-'+f.id));
+const key=idx=>'belegbande:v2:'+FILES[idx].id;
+const savedGames=new Map();
+let storageOK=true, installEvent=null;
+const standalone=()=>window.matchMedia('(display-mode: standalone)').matches || navigator.standalone===true;
+function readSave(idx){
+ try{
+   const data=JSON.parse(localStorage.getItem(key(idx)));
+   if(data && [1,2,3].includes(data.act) && Number.isSafeInteger(data.misses) &&
+      Array.isArray(data.ticks)&&Array.isArray(data.helped)) return data;
+ }catch{ storageOK=false }
+ return savedGames.get(idx);
+}
+function removeSave(idx){
+ savedGames.delete(idx);
+ try {localStorage.removeItem(key(idx))} catch {storageOK=false}
+}
+function save(){
+ if(act<1||act>3)return;
+ const data={act,misses,choice,ticks:[...document.querySelectorAll('.voucher')].map(e=>e.classList.contains('used')),helped:[...helped],hintVisible:!document.querySelector('#tip')?.hidden};
+ savedGames.set(round,data);
+ try{localStorage.setItem(key(round),JSON.stringify(data))}catch{storageOK=false}
+}
+function restore(mark){
+ if(!mark)return;
+ if(act===1)document.querySelectorAll('.voucher').forEach((el,i)=>{
+  if(mark.ticks[i]===true){el.classList.add('used');el.setAttribute('aria-pressed','true')}
+ });
+ if(act===1)sumSlips();
+ if(mark.choice>=0&&Number.isSafeInteger(mark.choice)&&document.querySelector('[data-answer="'+mark.choice+'"]'))pick(mark.choice);
+ if(mark.hintVisible)help(false);
+}
+function closeButton(){
+ return '<button class="close" aria-label="Schließen" onclick="pop.close()">'+svg('close')+'</button>';
+}
+function sharePanel(){
+ const url=linkTo(round);
+ const buttons=(typeof navigator.share==='function'?'<button class="main" onclick="sendLink()">'+svg('share')+'Link teilen</button>':'')+
+ '<button class="'+(typeof navigator.share==='function'?'share-btn':'main')+'" onclick="copyLink()">'+svg('copy')+'Link kopieren</button>';
+ modal('<section class="tool">'+closeButton()+'<div class="tiny">Die Belegbande</div><h2>Fall teilen</h2>'+
+ '<p>Wer von euch löst den Fall ohne Hinweis?</p>'+
+ '<img src="fall-'+FILES[round].id+'.png" class="qr" alt="QR-Code zur Fallvariante '+FILES[round].id+'">'+
+ '<input type="text" readonly aria-label="Spiellink" value="'+url+'" onclick="this.select()">'+buttons+
+ '<span class="feedback" aria-live="polite"></span><p class="subtle">Der Link öffnet dieselbe Variante. Deine Antworten und die Auflösung bleiben bei dir.</p></section>','Fall teilen');
+}
+async function sendLink(){
+ const url=linkTo(round);
+ const text=act===4?'Ich habe die Belegbande überführt! Knackst du denselben Fall ohne Hinweis?':'Vier Katzen, ein verschwundener Beleg. Wer lügt? Löse den Kanzleikrimi in drei Akten.';
+ try{await navigator.share({title:'Die Belegbande',text,url})}
+ catch(error){if(error.name!=='AbortError'&&pop.open)await copyLink()}
+}
+async function copyLink(){
+ const input=pop.querySelector('input'),msg=pop.querySelector('.feedback');
+ if(!input||!msg)return;
+ let copied=false;
+ try{await navigator.clipboard.writeText(input.value);copied=true}catch{
+    input.focus();input.select();input.setSelectionRange(0,input.value.length);
+    try{copied=document.execCommand('copy')}catch{}
+ }
+ msg.textContent=copied?'Link kopiert.':'Kopiere den markierten Link.';
+}
+function installPanel(){
+ const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const android=/Android/.test(navigator.userAgent);
+ const auto=installEvent?'<button class="main" id="install-now" onclick="requestInstall()">Jetzt installieren</button>':'';
+ let tips=[
+ ['iPhone und iPad','Öffne das Spiel in Safari. Tippe auf „Teilen“ und dann auf „Zu Home-Bildschirm hinzufügen“. Aktiviere „Als Web-App öffnen“ und tippe auf „Hinzufügen“.'],
+ ['Android','Öffne das Spiel in Chrome. Wähle im Dreipunktmenü „Zum Startbildschirm hinzufügen“ und dann „Installieren“.'],
+ ['Computer','Öffne den Link in Chrome oder Edge und wähle das Installationssymbol in der Adressleiste. Fehlt es, kannst du das Spiel als Lesezeichen speichern.']
+ ];
+ tips.unshift(...tips.splice(apple?0:android?1:2,1));
+ modal('<section class="tool">'+closeButton()+'<img class="app-icon" alt="" src="icon-192.png"><h2>Als App öffnen</h2><p>Hol dir die Belegbande auf deinen Startbildschirm.</p>'+auto+
+  tips.map(([device,steps],i)=>'<details '+(!i&&!auto?'open':'')+'><summary>'+device+'</summary><p>'+steps+'</p></details>').join('')+
+  '<p class="subtle">Du kannst auch direkt im Browser spielen. Die App speichert deinen Fortschritt lokal.</p></section>','Als App installieren');
+}
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installEvent=event});
+window.addEventListener('appinstalled',()=>{
+ installEvent=null;document.querySelector('.install')?.setAttribute('hidden','');
+ if(pop.querySelector('#install-now'))pop.close();
+});
+async function requestInstall(){
+ if(!installEvent){installPanel();return}
+ const event=installEvent;installEvent=null;
+ try{await event.prompt();await event.userChoice;pop.close()}catch{installPanel()}
+}
+if('serviceWorker' in navigator && (location.protocol==='https:' || ['localhost','127.0.0.1'].includes(location.hostname))){
+ const worker=navigator.serviceWorker;
+ let previous=worker.controller,refresh=false;
+ // Do not interrupt a case or a modal. Saves remain in the same origin.
+ const refreshHome=()=>{
+   if(refresh && !document.hidden && !pop.open && app.classList.contains('launch')){
+     refresh=false;
+     location.reload();
+   }
+ };
+ worker.addEventListener('controllerchange',()=>{
+   if(previous && previous!==worker.controller)refresh=true;
+   previous=worker.controller;
+   refreshHome();
+ });
+ window.addEventListener('load',async()=>{
+   try{
+     const registration=await worker.register('./sw.js',{updateViaCache:'none'});
+     const check=()=>{
+       if(document.hidden)return;
+       refreshHome();
+       if(navigator.onLine)registration.update().catch(()=>{});
+     };
+     document.addEventListener('visibilitychange',check);
+     window.addEventListener('online',check);
+     window.addEventListener('pageshow',e=>{if(e.persisted)check()});
+   }catch{}
+ });
+}
+
+</script>
+<script>
+'use strict';
+const app=document.querySelector('#app'),pop=document.querySelector('#pop');
+const paths={
+ share:'<path d="M12 15V2m0 0L7 7m5-5 5 5M6 10H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2"/>',
+ copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"/>',
+ phone:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',
+ home:'<path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
+ paw:'<g fill="currentColor" stroke="none"><ellipse cx="4.3" cy="10" rx="2.4" ry="3.3" transform="rotate(-20 4 10)"/><ellipse cx="9" cy="5.6" rx="2.3" ry="3.6"/><ellipse cx="15.5" cy="5.8" rx="2.3" ry="3.5"/><ellipse cx="20" cy="10.3" rx="2.2" ry="3.2" transform="rotate(19 20 10)"/><path d="M5 18C5 15 9 10 12 10S19 15 19 18C19 21 16 22 13 21Q12 20 11 21C8 22 5 21 5 18"/></g>',
+ off:'<path d="M11 4 5 9H2v6h3l6 5zM16 9l6 6m0-6-6 6"/>',
+ on:'<path d="M11 4 5 9H2v6h3l6 5zM15 8q5 4 0 8m3-11q8 7 0 14"/>',
+ image:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="m4 17 6-7 4 5 2-2 4 5M14 7h1"/>',
+ glass:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/>',
+ watch:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ close:'<path d="m6 6 12 12M6 18 18 6"/>',
+ paper:'<path d="M4 3h16v18l-4-2-4 2-4-2-4 2zM8 8h8M8 12h8"/>',
+ reset:'<path d="M4 9a9 9 0 1 1 1 9M4 3v6h6"/>',
+ check:'<path d="m4 12 5 5L20 6"/>'
+};
+const svg=(k,w=20)=>'<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[k]+'</svg>';
+let act=0,choice=-1,misses=0,helped=new Set(),ctx,sound=false,theme,round=fileFromURL();
+const icon=(k,t,fn)=>'<button aria-label="'+t+'" class="icon" onclick="'+fn+'()">'+svg(k)+'<span>'+t+'</span></button>';
+function header(){
+ return '<header><div class="brand">'+svg('paw')+(act?'Die Belegbande':'Fall 01')+'</div><div class="controls">'+(act?icon('home','Startseite','home'):icon('home','Fallauswahl','seasonHome'))+icon('image','Plakat','poster')+'<div id="audio">'+audioButton()+'</div></div></header>'
+}
+const audioButton=()=>icon(sound?'on':'off',sound?'Ton an':'Ton aus','volume');
+function note(hz,dur=.15,vol=.08,delay=0,wave='sine'){
+ if(!sound||!ctx)return;
+ let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+delay;
+ o.type=wave;o.frequency.value=hz;o.connect(g);g.connect(ctx.destination);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.014);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.start(t);o.stop(t+dur+.01)
+}
+function music(){
+ if(!sound||document.hidden)return;
+ const tune=[146.83,220,293.66,349.23,329.63,220,261.63,246.94];
+ tune.forEach((v,i)=>{note(v,.54,.028,i*.34,'triangle');if(i%2===0)note(v/2,.7,.039,i*.34)});
+}
+function volume(){
+ try{
+ ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+ sound=!sound;clearInterval(theme);
+ if(sound){ctx.resume();music();theme=setInterval(music,4900)}else ctx.suspend();
+ document.querySelector('#audio').innerHTML=audioButton();
+ }catch(e){document.querySelector('#audio').textContent='Kein Ton verfügbar'}
+}
+function modal(markup,kind){
+ pop.innerHTML=markup;pop.setAttribute('aria-label',kind);if(!pop.open)pop.showModal();pop.scrollTop=0
+}
+pop.addEventListener('click',e=>{if(e.target===pop&&pop.querySelector('img'))pop.close()});
+function poster(){modal('<img src="plakat.webp" alt="Die vier Katzen auf dem Schreibtisch. Fenri hält die Rechenrolle im Maul."><button class="close" aria-label="Schließen" onclick="pop.close()">'+svg('close')+'</button>','Kinoplakat')}
+function restart(){
+ modal('<div class="result"><h2>Neu ermitteln?</h2><p>Wenn du neu beginnst, wird dein bisheriger Spielstand für diese Variante gelöscht.</p><button class="main" onclick="start(true)">Neu beginnen</button><button class="plain" onclick="pop.close()">Abbrechen</button></div>','Neu ermitteln');
+}
+function home(){
+ pop.close();act=0;window.scrollTo(0,0);
+ const mark=readSave(round);
+ app.className='cover';
+ const savedLinks=FILES.map((f,i)=>i===round||!readSave(i)?'':'<button class="plain" onclick="resumeCase('+i+')">Variante '+f.id+' fortsetzen</button>').join('');
+ const install=standalone()?'':'<button class="install" onclick="installPanel()">'+svg('phone',18)+'Als App installieren</button>';
+ app.innerHTML=header()+'<div class="still"><img src="cover.webp" fetchpriority="high" alt="Succi, Luzi, Fenri und Simba zwischen den Kanzleiakten"></div>'+
+ '<section class="intro"><div class="mini">Fall 01 · Der fehlende Beleg</div><h1><span>Die</span> Belegbande</h1><p>Vier Katzen, acht Zahlungen und ein verschwundener Beleg. Wer hat ihn aus dem Scanner gefischt?</p>'+
+ (mark?'<div class="saved">Akt '+['','I','II','III'][mark.act]+' von III · '+(storageOK?'Spielstand gespeichert':'Diese Sitzung')+'<button class="plain" onclick="restart()">Neu starten</button></div>':'')+
+ '<div class="home-actions"><button class="main" onclick="start()">'+svg('glass',22)+(mark?'Weiterspielen':'Ermittlung starten')+'</button>'+
+ '<button class="share-btn" onclick="sharePanel()">'+svg('share',19)+'Teilen</button></div>'+
+ '<div class="under"><div class="counter">'+svg('watch',17)+'3–5 Minuten</div>'+install+'</div>'+(savedLinks?'<div class="under">'+savedLinks+'</div>':'')+'</section>'+
+ '<div class="foot"><span>Succi &nbsp; · &nbsp; Luzi &nbsp; · &nbsp; Fenri &nbsp; · &nbsp; Simba</span><span>Berlin-Spandau, nach Feierabend</span></div>'
+}
+let slips,missing,clock,culprit,witness,other,split1,split2,owner,times,statements;
+function start(fresh=false){
+ if(fresh)removeSave(round);
+ const mark=readSave(round);
+ ({slips,missing,clock,culprit,witness,other,split1,split2,owner,times,statements}=makeCase(round));
+ misses=mark?.misses||0;helped=new Set(mark?.helped||[]);
+ go(mark?.act||1,mark);
+}
+function nextCase(){
+ resumeCase((round+1)%FILES.length)
+}
+function resumeCase(index){
+ round=index;
+ history.replaceState(null,'',location.pathname+'#fall-'+FILES[round].id);
+ start()
+}
+
+function voucher(){
+ return '<div class="cols"><div><div class="paper"><div class="row"><h3>Rechenrolle</h3><span class="note">Blatt 01</span></div><div class="line note"><span>Abgänge in €</span><span>Pos. 01–08</span></div><div class="ticket">'+tape.map((n,i)=>'<button data-answer="'+i+'" aria-pressed="false" onclick="pick('+i+')"><span>0'+(i+1)+'</span>'+money(n)+'</button>').join('')+'</div><div class="row line"><span>Summe</span><b>'+money(tape.reduce((a,b)=>a+b))+' €</b></div></div></div>'+
+ '<div><div class="sect">'+svg('paper',24)+'Belege im Ordner</div><p class="muted">Tippe zugeordnete Belege zum Abhaken an.</p><div class="vouchers">'+slips.map(([n,v])=>'<button class="voucher" aria-pressed="false" onclick="tick(this)"><small>'+n+'</small>'+money(v)+' €</button>').join('')+'</div><div class="row" style="margin-top:13px;font-size:15px;color:var(--low)"><span>Abgehakt</span><span id="sum">0 von 8</span></div></div></div>'
+}
+function tick(el){
+ const used=el.classList.toggle('used');
+ el.setAttribute('aria-pressed',String(used));
+ sumSlips();save();note(used?670:430,.09,.04)
+}
+function sumSlips(){
+ let count=0,total=0;
+ document.querySelectorAll('.voucher').forEach((el,i)=>{
+  if(el.classList.contains('used')){total+=slips[i][1];count++}
+ });
+ document.querySelector('#sum').textContent=count+' von 8 · '+money(total)+' €';
+}
+function timing(){
+ return '<div class="cols"><div class="paper"><div class="row"><h3>Scanner 02</h3><span class="note">Protokoll</span></div><div class="line note">Ausgabefach · Beleg 0'+(missing+1)+'</div><div class="number">'+time(clock+7)+'</div>Blatt entnommen<div class="line note"><span>Testscan</span><b>21:14 Uhr</b></div></div>'+
+ '<div><div class="sect">'+svg('watch',23)+'Notiz vom Testlauf</div><p class="muted">Der Testscan startete laut Funkuhr um 21:07 Uhr. Die Abweichung der Scanneruhr blieb den ganzen Abend gleich.</p><h3 class="prompt">Wann verschwand der Beleg wirklich?</h3><div class="ticketTime vouchers">'+times.map(n=>'<button class="opt" aria-pressed="false" data-answer="'+n+'" onclick="pick('+n+')">'+time(n)+'</button>').join('')+'</div></div></div>'
+}
+function lineup(){
+ return '<div class="cats">'+names.map((n,i)=>'<button class="cat" data-answer="'+i+'" aria-pressed="false" onclick="pick('+i+')"><span class="face" style="--pos:'+faces[i]+'"></span><span class="testimony"><b>'+n+'</b>„'+statements[i]+'“</span></button>').join('')+'</div>'
+}
+function go(n,mark){
+ pop.close();act=n;choice=-1;app.className='desk';window.scrollTo(0,0);
+ if(n===4){removeSave(round);finish();return}
+ const a=[null,['Der fehlende Beleg','Fenri hält den Streifen der Rechenmaschine fest. Zu einer der ersten acht Zahlungen fehlt der Beleg. Zwei Belege wurden zusammen bezahlt. Wähle die ungeklärte Zahlung auf der Rolle.',voucher,'Betrag prüfen'],['Die falsche Uhr','Der Beleg über '+money(tape[missing])+' € war schon im Scanner. Das Gerät vermerkte die Entnahme, aber seine Uhr geht falsch. Vergleiche die beiden Zeiten des Testscans.',timing,'Uhrzeit prüfen'],['Vier Alibis','Um '+time(clock)+' Uhr war genau eine Katze am Scanner. Sie hat den Beleg genommen und lügt als Einzige. Alle anderen sagen die Wahrheit. Wen überführst du?',lineup,'Fall auflösen']][n];
+ app.innerHTML=header()+'<section class="sheet"><div class="steps"><span>Akt '+['','I','II','III'][n]+' von III</span>'+[1,2,3].map(i=>'<i class="'+(i<=n?'on':'')+'"></i>').join('')+'</div><h2>'+a[0]+'</h2><p class="desc">'+a[1]+'</p>'+a[2]()+'<div class="action"><button id="submit" class="main" disabled onclick="check()">'+svg('check')+a[3]+'</button><button class="hint" id="hint" onclick="help()">Hinweis</button></div><div id="status" role="status"></div><div class="tip" hidden id="tip"></div></section>';
+ restore(mark);save();note(261,.16);note(392,.25,.06,.12)
+}
+function pick(i){
+ choice=i;document.querySelectorAll('[data-answer]').forEach(e=>{let b=+e.dataset.answer===i;e.classList.toggle('chosen',b);e.setAttribute('aria-pressed',String(b))});
+ const submit=document.querySelector('#submit');submit.disabled=false;submit.innerHTML=svg('check')+['',money(tape[i]||0)+' € prüfen',time(i)+' prüfen',names[i]+' überführen'][act];
+ document.querySelector('#status').textContent='';save();note(450,.12,.06)
+}
+function help(scroll=true){
+ const el=document.querySelector('#tip'),btn=document.querySelector('#hint');
+ if(!el.textContent){helped.add(act);el.textContent=['','Papier und Ordner wurden zusammen bezahlt. Oder ziehe die Summe aller acht Belege von der Summe auf der Rolle ab.','Die Scanneruhr zeigt beim Test eine spätere Zeit an. Ziehe die Differenz von der protokollierten Entnahme ab.','Die Aussagen von '+names[culprit]+' und '+names[other]+' widersprechen sich. Eine davon ist also die einzige Lüge. Was folgt daraus für die Aussage von '+names[witness]+'?'][act]}
+ el.hidden=!el.hidden;btn.textContent=el.hidden?'Hinweis':'Ausblenden';
+ save();if(!el.hidden&&scroll)el.scrollIntoView({block:'nearest',behavior:'smooth'})
+}
+function check(){
+ if(choice<0)return;
+ if(choice!==[null,missing,clock,culprit][act]){
+ misses++;save();note(150,.25);note(110,.29,.06,.16);
+ const st=document.querySelector('#status');
+ st.textContent=['',choice===0?'Für diese Zahlung gehören zwei Belege zusammen.':'Für diesen Betrag gibt es einen einzelnen Beleg im Ordner.','Prüfe, welche der beiden Uhren beim Test vorausging.','Dann könnten die anderen drei Aussagen nicht alle wahr sein. Versuch es noch einmal.'][act];st.scrollIntoView({block:'nearest'});return}
+ [293.66,369.99,440,587.33].forEach((v,i)=>note(v,.45,.075,i*.09));
+ if(act===3){go(4);return}
+ const b=act===1?['Richtig zugeordnet',money(tape[missing])+' Euro','Papier und Ordner ergeben zusammen '+money(split1)+' € + '+money(split2)+' € = 148,50 €. Nur Position 0'+(missing+1)+' fehlt. In der Scanliste findest du dazu den Eintrag „'+owner+'“.','Zum Scanner']:['Zeit abgeglichen',time(clock)+' Uhr','Die Scanneruhr geht sieben Minuten vor. Auf dem Foto von '+time(clock)+' Uhr hat Fenri die Rechenrolle im Maul. Aber wer hat das Original aus dem Scanner gezogen?','Katzen befragen'];
+ modal('<div class="result"><div class="stamp">'+b[0]+'</div><h2>'+b[1]+'</h2><p>'+b[2]+'</p><button class="main" onclick="go('+(act+1)+')">'+b[3]+'</button></div>',b[0])
+}
+function finish(){
+ const story=['Succi hat ihn in der Schublade unter dem Stempelkissen verstaut.','Luzi hat den Beleg unter den Tischtennisball geschoben. Als der Ball wegrollt, kommt das Original zum Vorschein.','','Simba hat ihn als Kopfkissen benutzt. Unter dem flauschigen Kinn liegt das Original.'];
+ app.innerHTML=header()+'<section class="finish"><img src="plakat.webp" alt="Die Belegbande"><div><div class="mini">Fall gelöst · '+time(clock)+' Uhr</div><h2>'+names[culprit]+' war’s.</h2><p>'+story[culprit]+'</p><p>'+names[culprit]+' und '+names[other]+' widersprechen sich. Genau eine der beiden Aussagen ist die Lüge. Also sagt '+names[witness]+' die Wahrheit und überführt '+names[culprit]+'.</p><p style="font:30px/1.1 Hand;color:var(--gold)">„Den Beleg habe ich doch längst eingereicht.“</p><div class="counter">Variante '+FILES[round].id+' · '+helped.size+(helped.size===1?' Hinweis':' Hinweise')+' · '+misses+(misses===1?' Fehlversuch':' Fehlversuche')+'</div><button class="main" onclick="sharePanel()">'+svg('share')+'Fall teilen</button><button class="share-btn" onclick="nextCase()">'+svg('reset')+'Nächste Fallvariante</button><button class="hint" onclick="home()">Zur Startseite</button> <button class="hint" onclick="seasonHome()">Weiter zu Fall 02</button></div></section>';
+}
+
+</script>
+<script>
+'use strict';
+function seasonHome(){ location.hash='nacht' }
+const NightCase=(()=>{
+
+ const $=s=>document.querySelector(s),symbol=svg
+ Object.assign(paths,{
+   duo:'<circle cx="9" cy="8" r="3.3"/><path d="M2 20v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 4 5v1"/>',
+   book:'<rect x="5" y="3" width="15" height="18" rx="2"/><path d="M9 3v18M3 8h4m-4 4h4m-4 4h4m5-9h5m-5 4h3"/>',
+   play:'<path d="m6 3 14 9-14 9z" fill="currentColor"/>',pause:'<path d="M8 5v14m8-14v14" stroke-width="4"/>',
+   lamp:'<path d="M8 16C8 13 5 13 5 9a7 7 0 0 1 14 0c0 4-3 4-3 7zM9 19h6m-5 3h4"/>',
+   fish:'<path d="M2 7v10l6-5c4-5 9-6 14 0-5 6-10 5-14 0z"/><circle cx="17" cy="11.5" r=".7"/>',
+   moon:'<path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/>',
+   star:'<path d="m12 2 3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"/>',
+   left:'<path d="m15 6-6 6 6 6"/>',right:'<path d="m9 6 6 6-6 6"/>',
+   box:'<path d="M4 8v12h16V8M2 3h20v5H2zm7 9h6"/>',
+   card:'<path d="M3 15v6h18v-6m-9 1V2M6 10l6 6 6-6"/>',
+   audio:'<path d="M2 10v4m4-8v12m4-15v18m4-13v8m4-11v14m4-9v4"/>',
+   medal:'<circle cx="12" cy="9" r="6"/><path d="m8 14-2 8 6-3 6 3-2-8"/>'
+ })
+ const roles=['solo','tatort','archiv'], label={solo:'Solo',tatort:'Tatort',archiv:'Archiv'}
+ const btn=(action,body,cls='',attrs='')=>`<button type="button" class="${cls}" data-n="${action}" ${attrs}>${body}</button>`
+ const ic=(action,k,desc)=>btn(action,`${symbol(k)}<span>${desc}</span>`,'ni',`aria-label="${desc}" title="${desc}"`)
+ const figure=(i,cls='')=>`<span aria-hidden="true" class="nf f${i} ${cls}"></span>`
+ const pad=n=>String(n).padStart(2,'0')
+ const hide=()=>pop.close()
+ let mode='solo',g,side,stage,active=false,listening=false,trackTime=0,voice=null,invitation=''
+ const other=m=>m==='tatort'?'archiv':'tatort'
+ const soundbed=new Audio()
+ soundbed.loop=true;soundbed.preload='none';soundbed.src='nachtmusik.mp3';soundbed.volume=.3
+ const stopVoice=()=>{if(voice&&'speechSynthesis' in window)window.speechSynthesis.cancel();voice=null}
+ function stopMedia(){
+   stopVoice()
+   const t=$('#tonband')
+   if(t){trackTime=t.currentTime||0;t.pause()}
+   listening=false
+ }
+ function playBed(){
+   if(!active||!sound||listening||document.hidden){soundbed.pause();return}
+   soundbed.play().catch(()=>{})
+ }
+ function tone(ok=true){(ok?[293.66,349.23,440,587.33]:[155.56,130.81]).forEach((v,i)=>note(v,.38,.04,i*.09))}
+ function soundSwitch(){
+   sound=!sound
+   if(sound){
+     try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();note(392,.2,.04)}catch{}
+   }
+   playBed()
+   for(const e of document.querySelectorAll('[data-n="sound"]'))e.outerHTML=ic('sound',sound?'on':'off',sound?'Musik an':'Musik aus')
+ }
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMedia();playBed()})
+ const id=m=>'belegbande:v3:nacht:'+m
+ const mem=new Map()
+ const blank=()=>({step:0,hints:[0,0,0,0,0],errors:0,seen:[],tab:0,choice:'',digits:'',order:[],answers:[],interviews:[],flipped:false,month:0,scan:0,adjust:[0,0],note:'',cleared:false,completed:false,updated:Date.now()})
+ function get(m){
+    let data=mem.get(m)
+    try{data=JSON.parse(localStorage.getItem(id(m)))||data}catch{storageOK=false}
+    if(!data||!Number.isInteger(data.step)||data.step<0||data.step>4||!Array.isArray(data.hints))return null
+    return {...blank(),...data}
+ }
+ function write(){
+    g.updated=Date.now();mem.set(mode,g)
+    try{localStorage.setItem(id(mode),JSON.stringify(g))}catch{storageOK=false}
+ }
+ const head=(inGame=false)=>`<header class="nhead">
+   ${btn(inGame?'leave':'about',symbol('paw',29)+'<span>Die Belegbande</span>','nbrand',inGame?'aria-label="Zur Fallauswahl"':'aria-label="Über die Belegbande"')}
+   <nav>${inGame?ic('book','book','Fallakte'):''}
+   ${ic('sound',sound?'on':'off',sound?'Musik an':'Musik aus')}
+   ${inGame?ic('leave','home','Fallauswahl'):ic('share','share','Teilen')}</nav>
+ </header>`
+ function openDlg(title,body,eyebrow='Akte 02',extra=''){
+   stopVoice()
+   modal(`<section class="ndialog ${extra}">${closeButton()}<div class="over">${eyebrow}</div><h2>${title}</h2>${body}</section>`,title)
+ }
+ pop.addEventListener('close',()=>{if(active){stopVoice();playBed()}})
+ function landing(){
+   active=true;hide();stopMedia();trackTime=0;playBed()
+   window.scrollTo(0,0)
+   const m=roles.filter(v=>get(v)&&!get(v).completed).sort((a,b)=>get(b).updated-get(a).updated)[0]
+   const old=FILES.findIndex((f,i)=>readSave(i))
+   const done=roles.some(v=>get(v)?.completed)
+   app.className='night launch'
+   app.innerHTML=head()+`<div class="nart"><img src="nacht.webp" alt="Succi, Luzi, Fenri und Simba betrachten zwei Belege auf einer roten Mappe im nächtlichen Berlin."></div>
+   <div class="nhero"><div class="ntag"><i></i> Fall 02 <b></b> Berlin-Spandau</div>
+   <h1>Die doppelte<br><em>Rechnung</em></h1>
+   <p>23:47 Uhr. Ein Beleg liegt doppelt vor. Um Mitternacht geht das Geld raus. Was haben vier Katzen damit zu tun?</p>
+   <div class="ndata">${symbol('watch',17)} 10–15 Min. <s></s> ${symbol('duo',19)} 1–2 Personen</div>
+   ${m?btn('enter:'+m,`${symbol('play',16)} Fortsetzen <small>${label[m]} · ${get(m).cleared?Math.min(get(m).step+2,5):get(m).step+1}/5</small>`,'nprimary wide'):''}
+   <div class="nstart">${btn('enter:solo',symbol('glass')+(get('solo')?'Solofall':'Allein spielen'),m?'nsecondary':'nprimary')}${btn('duo',symbol('duo')+'Zu zweit','nsecondary')}</div>
+   <div class="nextras">${!standalone()?btn('install',symbol('phone',17)+'Als App installieren','nlink'):''}${done?btn('awards',symbol('medal',17)+'Ergebnis','nlink'):btn('about',symbol('book',17)+'Spielregeln','nlink')}</div></div>
+   <div class="nrail">${btn('classic',`<img src="cover.webp" alt=""><span><small>Fall 01 &nbsp; / &nbsp; ${old>=0?'Spielstand vorhanden':'3–5 Min.'}</small><strong>Der fehlende Beleg</strong></span>${symbol('right',22)}`,'nclassic')}
+   <div class="cast">${names.map((n,i)=>btn('bio:'+i,figure(i)+n,'castItem')).join('')}</div></div>`
+ }
+ function about(){
+  openDlg('So ermittelst du',`<p>Fünf Spuren führen durch die Nacht. Die Uhr gehört zur Geschichte. Du kannst dir Zeit lassen.</p>
+  <h3>Allein</h3><p>Wechsle in jeder Runde zwischen Tatort und Archiv. Erst zusammen ergeben die Hinweise ein Bild.</p>
+  <h3>Auf zwei Handys</h3><p>Wähle „Zu zweit“ und teile die zweite Rolle per Link oder QR-Code. Beschreibt euch eure Funde am Tisch oder am Telefon. Gebt die gleiche Lösung auf beiden Geräten ein.</p>
+  <p>Die Fallakte sammelt eure Ergebnisse. Spielstände und Notizen bleiben auf dem jeweiligen Gerät. Es gibt keinen automatischen Abgleich.</p>${btn('close','Verstanden','nprimary wide')}`,'Spandau bei Nacht · Version 3.1')
+ }
+ function share(which,go=false){
+   invitation=which
+   const url=baseUrl+'#'+which
+   const dual=which!=='nacht'
+   openDlg(dual?'Einladung zum '+(which==='tatort'?'Tatort':'Archiv'):'Fall teilen',
+     `<p>${dual?`Du übernimmst <b>${label[other(which)]}</b>. Dein Gegenüber scannt diesen Code oder öffnet den Link auf dem zweiten Gerät.`:'Vier Katzen. Ein nächtlicher Doppelgänger. Wer löst den Fall ohne Hinweis?'}</p>
+     <div class="nqr"><img src="${which}.png" alt="QR-Code ${label[which]||'für den Fall'}"><div>
+     ${typeof navigator.share==='function'?btn('send',symbol('share')+'Link teilen','nsecondary wide'):''}
+     ${btn('copy',symbol('copy')+'Link kopieren','nsecondary wide')}
+     <input readonly value="${url}" aria-label="Spiellink" onclick="this.select()"><span class="feedback" aria-live="polite"></span></div></div>
+     ${dual?'<p class="fine">Sprecht miteinander und tragt die Lösungen jeweils selbst ein. Die Geräte speichern getrennt.</p>':''}
+     ${go?btn('host:'+other(which), (get(other(which))?.completed?'Zum Ergebnis':get(other(which))?'Fortsetzen':'Meine Rolle starten')+' · '+label[other(which)],'nprimary wide'):btn('close','Zurück','nprimary wide')}`,
+     dual?'Zwei Geräte · Zwei Rollen':'Die Belegbande')
+ }
+ function chooseDuo(){
+   openDlg('Wer übernimmt was?',`<p>Wähle deine Rolle. Danach bekommst du den Link für die andere Person.</p>
+   ${['tatort','archiv'].map((m,i)=>btn('invite:'+m,`<div class="roleicon">${symbol(i?'box':'glass',26)}</div><span><b>${label[m]}</b><small>${i?'Die Zahlungen prüfen, Stempel lesen und Zeiten abgleichen.':'Den Tisch durchsuchen, das Band abhören und die Katzen befragen.'}</small></span>${symbol('right')}`,'nrole')+(get(m)?btn('enter:'+m,label[m]+(get(m).completed?' · Ergebnis':' · Fortsetzen'),'nlink'):'' )).join('')}
+   <p class="fine">Am besten am selben Tisch oder am Telefon. Keine Anmeldung nötig.</p>`,'Zu zweit ermitteln')
+ }
+
+
+ function route(){
+   stopMedia();hide();trackTime=0;clearInterval(theme)
+   const hash=location.hash.slice(1)
+   if(/^fall-[123]$/.test(hash)){active=false;playBed();sound=false;round=fileFromURL();home();return}
+   if(!active)sound=false
+   active=true;act=0;playBed()
+   if(!roles.includes(hash)){landing();return}
+   mode=hash
+   g=get(mode)
+   if(!g&&mode!=='solo'){
+      landing()
+      openDlg('Du übernimmst '+(mode==='archiv'?'das Archiv':'den Tatort'),`<p>Deine zweite Person hat die anderen Hinweise. Sprecht euch nach jeder Spur ab und bestätigt die gemeinsame Lösung auf beiden Geräten.</p><p>23:47 Uhr. Die Kanzlei ist leer. In der roten Mappe liegt ein Beleg doppelt. Um Mitternacht läuft die Zahlung.</p>${btn('begin',symbol('play',16)+'Rolle starten','nprimary wide')}${btn('leave','Zur Fallauswahl','nlink')}`,'Einladung · Die doppelte Rechnung')
+      return
+   }
+   g=g||blank()
+   openCase()
+ }
+ function navigate(target){
+   hide()
+   if(location.hash==='#'+target)route()
+   else location.hash=target
+ }
+ function openCase(){
+   stopMedia();hide();window.scrollTo(0,0)
+   if(g.completed){ending();return}
+   stage=g.step;side=mode==='solo'?g.tab:Number(mode==='archiv')
+   write()
+   board()
+   if(g.cleared)success()
+ }
+ const titles=['Die rote Mappe','Unsichtbare Tinte','Das Tonband','Vier Plätze','Der Durchschlag']
+ const questions=['Welche Zahlung gehört zu dem bereits bezahlten Beleg?','Wie lautet der vierstellige Code auf der Mappe?','Wann schnappte die rote Mappe zu?','Wer saß wo, als die Mappe zuschnappte?','Was ist in dieser Nacht wirklich passiert?']
+ const instructions=[
+  ['Untersuche die vier Dinge auf dem Tisch. Suche Lieferant, Betrag und Lieferschein.','Öffne die Aufträge und vergleiche die Details mit den Funden am Tatort.'],
+  ['Bewege das UV-Licht über das Papier. Merke dir Monat und Reihenfolge der beiden Zeichen.','Blättere zum passenden Monat. Lies die Werte der beiden Zeichen von links nach rechts ab.'],
+  ['Zähle die Ballkontakte. Wie viel Zeit vergeht vom letzten Schlag bis zum Verschluss der Mappe?','Finde den passenden Ballwechsel. Addiere den Abstand vom letzten Schlag zum Verschluss.'],
+  ['Befrage alle vier. Sie sagen die Wahrheit und beschreiben die Plätze aus deiner Sicht von links nach rechts.','Der Blitz hat nur das Spiegelbild erwischt. Stelle die echte Reihenfolge her und suche die Bälle.'],
+  ['Bringe die beiden Passkreuze zur Deckung. Die Markierungen verraten, was die rote Mappe bedeutet.','Vergleiche die Herkunft der Belege. Welche Nummer steht auf dem Fundstück?']
+ ]
+ const conclusions=[
+   ['Doppelt erfasst','A19 enthält die Lieferung LS-47 vom Papierspecht. Die 286,40 € sind bereits bezahlt. Auf der Rückseite der Mappe schimmert etwas.'],
+   ['Band 36 gefunden','Fisch und Mond ergeben im November 17 und 36. Im Fach 17 liegt das Protokoll von Band 36. Der Rekorder am Tatort hat die Geräusche dazu.'],
+   ['23:43:01 Uhr','Drei Ballkontakte enden um 23:42:56 Uhr. Fünf Sekunden später schnappt die Mappe zu. Das Foto aus diesem Moment zeigt vier Stühle.'],
+   ['Fenri am Schreibtisch','Vom Fenster zur Tür saßen Luzi, Succi, Fenri und Simba. Nur Fenri kam von Platz 3 aus an die Mappe. Aber warum hat er den Beleg hineingeschoben?'],
+   ['Akte geschlossen','']
+ ]
+ const clues=[
+   ['Zwei Aufträge haben fast dieselbe Lieferscheinnummer. Vergleiche beide Ziffern in der richtigen Reihenfolge.','Das Notizbuch nennt den Papierspecht. Zum Betrag 286,40 € gehört der Lieferschein LS-47.','Im Archiv stimmt bei A19 jede Angabe überein.'],
+   ['Unter UV-Licht ist auch der Monat zu sehen. Scanne bis ganz nach rechts.','Wähle November. Das Fischsymbol steht links vom Mond.','Lies erst 17, dann 36. Gib 1736 ein.'],
+   ['Das Hörprotokoll nennt die Sekunden auch ohne Ton. Entscheidend ist der letzte Schlag.','Drei Schläge. Zwischen 00:04 und 00:09 liegen fünf Sekunden. Der letzte Treffer fiel um 23:42:56.','Denk an den Minutenwechsel. Die Lösung ist 23:43:01.'],
+   ['Fenri saß auf einem der beiden Plätze mit Ball. Succi braucht den Platz direkt links neben ihm.','Fenri kann nicht auf Platz 1 sitzen. Er sitzt auf Platz 3, Succi auf Platz 2.','Vom Fenster zur Tür kommt zuerst Luzi, dann Succi, Fenri und Simba.'],
+   ['Verschiebe die Folie in beiden Richtungen. Wenn beide Kreuze aufeinanderliegen, rastet sie ein.','Die rosa Kopie trägt K-614. Vergleiche die zwei Eingänge für diese Nummer und die Bedeutung der Farbe Rot.','K-614 wurde als Foto noch einmal eingelesen. Rot bedeutet, dass du diese Zahlung stoppen musst.']
+ ]
+ const errors=[
+ 'Die Nummer allein genügt nicht. Vergleiche Lieferant, Betrag und die Reihenfolge der Ziffern.',
+ 'Der Code passt nicht. Prüfe den Monat und lies die Symbole von links nach rechts.',
+ 'Der Zeitstempel stimmt noch nicht. Zähle ab dem letzten Ballkontakt und achte auf den Minutenwechsel.',
+ 'Die Plätze passen noch nicht zu allen Aussagen. Prüfe auch das Spiegelbild und die weißen Bälle.',
+ 'Eine Spur widerspricht deiner Erklärung. Kontrolliere die Belegnummer und die Bedeutung der roten Mappe.'
+ ]
+ const entries=[['A12','Papierspecht','286,40','LS-74'],['A16','Havelball','286,40','LS-47'],['A19','Papierspecht','286,40','LS-47'],['A23','Papierspecht','184,90','LS-51']]
+ const statements=[
+   'Fenri saß direkt rechts von mir. Er hat mir die ganze Zeit mit seinem Schwanz durchs Gesicht gewischt.',
+   'Zwischen Fenri und mir war genau ein Stuhl. Zum Glück. Er schnurrt wie ein Aktenvernichter.',
+   'Auf meinem Stuhl lag ein weißer Tischtennisball. Ich dachte, der gehört zum Sitzpolster.',
+   'Ich saß ganz außen. Links oder rechts? Ich hatte beide Augen zu.'
+ ]
+ const shapes=['star','fish','moon','paw'],symbols=['Stern','Fisch','Mond','Pfote']
+ const months=['Oktober','November','Dezember'],codes=[[17,62,81,36],[42,17,36,81],[36,81,42,17]]
+ const things=[
+   ['Rote Mappe','Kassenbeleg','<b>28. November</b><br>Lieferung LS-47<br><strong>286,40 €</strong><br>Der obere Rand mit dem Namen ist abgerissen. Auf der Rückseite klebt rosafarbenes Papier.'],
+   ['Kassettenrekorder','Band 36','Am Bandzähler steht 00:00. Auf dem Etikett steht handschriftlich „November · Hallenton“. Das passende Protokoll liegt im Archiv.'],
+   ['Notizbuch','Im letzten Eintrag','<span class="ink">„Papierspecht ist bezahlt! Die Originalquittung über 286,40 € liegt in der roten Mappe.“</span>'],
+   ['Tischtennisschläger','Ein weißer Ball','Auf dem Griff ist eine 3 eingeritzt. Die Bälle springen von der Tischkante mit einem hellen, hölzernen Klack ab. Der Verschluss der Mappe klingt metallisch.']
+ ]
+ const shots=[['23:41:08','2'],['23:42:56','3'],['23:43:55','4'],['23:44:27','2']]
+ const seats=['Fenster','Aktenwagen','Schreibtisch','Tür']
+ function board(){
+   app.className='night investigate'
+   const tab=mode==='solo'?`<div class="ntabs">${['Tatort','Archiv'].map((t,i)=>btn('tab:'+i,symbol(i?'box':'glass',17)+t,side===i?'sel':'',`aria-pressed="${side===i}"`)).join('')}</div>`:
+   `<div class="npair"><b>${symbol(side?'box':'glass',18)} ${label[mode]}</b>${btn('invite:'+mode,symbol('duo',17)+label[other(mode)]+' einladen','nlink')}</div>`
+   app.innerHTML=head(true)+`<div class="nbody">
+     <div class="nsteps"><span>Fall 02 &nbsp; / &nbsp; Spur ${pad(stage+1)} von 05</span><div>${titles.map((t,i)=>`<i class="${i<stage?'past':i===stage?'lit':''}"></i>`).join('')}</div></div>
+     <h2>${titles[stage]}</h2><p class="nquestion">${questions[stage]}</p>
+     <div class="investgrid"><section class="nevidence">${tab}<p class="instruct">${instructions[stage][side]}</p>
+      <div id="object">${object()}</div></section>
+      <section class="nsolve"><div class="nsolvehead"><span class="over">${['Auftrag markieren','Archivcode','Uhrzeit eintragen','Vom Fenster zur Tür','Schlussbericht'][stage]}</span>
+      ${btn('hint',symbol('lamp',16)+'Hinweis'+(g.hints[stage]?' · '+g.hints[stage]:''),'nlink')}</div>
+      <div id="puzzle">${puzzle()}</div><div id="problem" role="status"></div>
+      ${btn('check',symbol('check')+(stage===4?'Fall auflösen':'Lösung prüfen'),'nprimary wide')}
+      <p class="nsub">${mode==='solo'?'Wechsle zwischen Tatort und Archiv, um beide Spuren zu verbinden.':'Sprecht euch ab. Beide tragen die Lösung auf ihrem Gerät ein.'}</p>
+      </section></div></div>`
+   updatePuzzle()
+   if(stage===2&&!side)bindTape()
+   if(stage===1&&!side)uvPaint()
+   if(stage===4&&!side)align()
+   playBed()
+ }
+
+
+ const tag=t=>`<div class="over">${t}</div>`
+ const documentCard=(heading,inner,small='')=>`<div class="npaper">${tag(heading)}${inner}${small?`<div class="paperline">${small}</div>`:''}</div>`
+ function object(){
+   if(stage===0){
+    if(!side)return `<div class="nscene"><img src="tatort.webp" alt="Schreibtisch mit vier Gegenständen">${things.map(([item],i)=>btn('inspect:'+i,`<span>${g.seen.includes(i)?svg('check'):i+1}</span>`,`spot spot${i} ${g.seen.includes(i)?'found':''}`,`aria-label="${item} untersuchen"`)).join('')}</div>
+    <div class="ncapt"><span>${g.seen.length} von 4 untersucht</span><span>Berlin · 23:47 Uhr</span></div>`
+    return documentCard('Sammelauftrag &nbsp; / &nbsp; 00:00 Uhr',entries.map(([key,name,price,slip],i)=>`<details class="nentry"><summary><b>${key}</b> ${name}<span>${price} €</span>${symbol('right',17)}</summary><div>Lieferschein <b>${slip}</b> · ${['Ordner','Netz','Papier','Tinte'][i]}</div></details>`).join(''),'Vier Zahlungen vorgemerkt')
+   }
+   if(stage===1){
+    if(!side)return `<div class="uvbox">${tag('Rückseite · UV-Untersuchung')}<div class="uvdoc"><div class="hatch"></div><div class="uvhidden">
+      <span>${symbol('fish',48)}Fisch</span><span>${symbol('moon',44)}Mond</span><span>NOV<small>Monat</small></span></div><div class="uvbar"></div></div>
+      <label class="meter">UV-Licht <input type="range" min="0" max="100" value="${g.scan}" id="uv" aria-label="UV-Licht verschieben"></label>
+      <div id="scanReport" aria-live="polite"></div></div>`
+    return documentCard('Schlüsselverzeichnis · Fach und Band',`<div class="nmonths">${btn('month:-1',symbol('left'),'roundbtn','aria-label="Vormonat"')}<b>${months[g.month]}</b>${btn('month:1',symbol('right'),'roundbtn','aria-label="Folgemonat"')}</div>
+     <div class="glyphs">${shapes.map((k,i)=>`<div>${symbol(k,32)}<small>${symbols[i]}</small><b>${codes[g.month][i]}</b></div>`).join('')}</div>`,'1. Zeichen = Fach &nbsp; · &nbsp; 2. Zeichen = Band')
+   }
+   if(stage===2){
+    if(side)return documentCard('Mitschrift · Hallentraining',`<div class="stamphead"><span>Ballkontakte</span><span>Letzter Schlag</span></div>`+shots.map(([t,num])=>`<div class="ntime"><span>${Array.from({length:+num},()=>'<i></i>').join('')} ${num}</span><b>${t}</b></div>`).join(''),'Die Funkuhr lief sekundengenau.')
+    return `<div class="player">${tag('Tonband 36 · Hallenton')}<audio id="tonband" preload="metadata" playsinline src="tonband.mp3"></audio>
+     <div class="cassette"><div class="casswindow"><i></i><b>A</b><i></i></div></div>
+     <div class="pcontrols">${btn('play',symbol('play',18),'nplay','aria-label="Band abspielen"')}${btn('rewind',symbol('reset'),'roundbtn','aria-label="Zum Bandanfang"')}<input type="range" min="0" max="12" value="0" step=".05" id="scrub" aria-label="Band spulen"><output id="elapsed">00:00</output></div>
+     <div class="listening" aria-live="polite"></div></div>
+     <details id="transcript" class="protocol"><summary>Hörprotokoll lesen</summary><p>00:00 &nbsp; Regen<br>00:02,8 &nbsp; Erster Ballkontakt<br>00:03,4 &nbsp; Zweiter Ballkontakt<br>00:04 &nbsp; Dritter und letzter Schlag<br>00:07 &nbsp; Papier raschelt<br>00:09 &nbsp; Metallverschluss schnappt zu</p></details>`
+   }
+   if(stage===3){
+    if(!side)return `<div class="nwitness">${names.map((n,i)=>btn('talk:'+i,figure(i)+`<span>${n}<small>${g.interviews.includes(i)?'Erneut befragen':'Befragen'}</small></span>${symbol(g.interviews.includes(i)?'check':'audio',19)}`,'witness')).join('')}</div><div class="ncapt">${g.interviews.length} von 4 Aussagen aufgenommen</div>`
+    return `<div class="photo">${tag('Aufnahme · 23:43:01 Uhr')}<div class="photoSeats">${(g.flipped?[0,1,2,3]:[3,2,1,0]).map(i=>`<span><small>${seats[i]}</small><i class="chair">${i%2===0?'<b aria-label="Weißer Ball">●</b>':''}</i><small>${g.flipped?i+1:'?'}</small></span>`).join('')}</div>
+    <div class="nmirror">${btn('flip',symbol('reset',16)+(g.flipped?'Zum Spiegelbild':'Bild spiegeln'),'nsecondary')}<small>${g.flipped?'Echte Ansicht':'Spiegelbild'}</small></div></div><p class="nsub">Nur der Stuhl am Schreibtisch ist nah genug an der Mappe. Die weißen Punkte sind Tischtennisbälle.</p>`
+   }
+   if(!side)return `<div class="alignbox">${tag('Durchlicht · Zwei Papierlagen')}<div class="alignview">
+    <i class="reg"></i><div class="overlay"><i class="reg"></i></div><div class="marktext"><small>ROSABOGEN · DURCHSCHRIFT</small><b>K-614</b><span>ROT = ZAHLUNG STOPPEN</span></div></div>
+    ${['Waagerecht','Senkrecht'].map((l,i)=>`<label class="meter">${l}<input id="pos${i}" aria-label="${l}" type="range" min="0" max="100" value="${g.adjust[i]}"></label>`).join('')}
+    <div id="aligned" aria-live="polite"></div></div>`
+   return documentCard('Eingangsregister · 28. November',[
+     ['08:10','K-614','Original · bezahlt'],['15:02','K-641','Neue Lieferung · offen'],['23:12','K-614','Fotoimport · rosa Blatt'],['23:13','K-641','Original · geprüft']
+    ].map(a=>`<div class="journal"><span>${a[0]}</span><b>${a[1]}</b><span>${a[2]}</span></div>`).join(''),'Fotos erzeugen automatisch einen neuen Auftrag. Die Farbe der Mappe zeigt, was mit ihm passieren soll.')
+ }
+ function uvPaint(){
+   let x=g.scan,el=$('.uvdoc')
+   el.style.setProperty('--beam',x+'%')
+   const part=x<34?'Fisch':x<68?'Mond':'November'
+   $('#uv').setAttribute('aria-valuetext',part)
+   $('#scanReport').textContent='Im Licht sichtbar · '+part
+ }
+ function align(){
+    const dx=g.adjust[0]-68,dy=g.adjust[1]-31,ok=Math.abs(dx)<=4&&Math.abs(dy)<=4
+    let a=$('.alignview')
+    a.classList.toggle('match',ok)
+    a.style.setProperty('--dx',(Math.abs(dx)<=4?0:dx*.57)+'%')
+    a.style.setProperty('--dy',(Math.abs(dy)<=4?0:dy*.55)+'%')
+    $('#aligned').textContent=ok?'Deckung erreicht · K-614 · Rot stoppt die Zahlung':`Versatz · ${Math.abs(dx)<=4?'passt':dx<0?'nach rechts':'nach links'} / ${Math.abs(dy)<=4?'passt':dy<0?'nach unten':'nach oben'}`
+ }
+
+
+ function bindTape(){
+   const a=$('#tonband'), range=$('#scrub'), button=$('[data-n="play"]')
+   const refresh=()=>{
+     const t=a.currentTime
+     range.value=t;$('#elapsed').textContent='00:'+pad(Math.min(12,Math.floor(t)))
+     $('.listening').textContent=t<.02?'12 Sekunden · mit Ton abspielen':t<2.8?'Regen':t<3.4?'Klack':t<4?'Klack · Klack':t<5.4?'Klack · Klack · Klack':t<7?'Grollen':t<9?'Papier raschelt':t<11?'Metallverschluss':'Bandende'
+   }
+   const toggle=()=>{
+     if(!a.isConnected)return
+     listening=!a.paused
+     $('.cassette').classList.toggle('turn',listening)
+     button.setAttribute('aria-label',listening?'Band pausieren':'Band abspielen')
+     button.innerHTML=symbol(listening?'pause':'play',18)
+     playBed()
+   }
+   a.onloadedmetadata=()=>{if(a.isConnected&&trackTime>0)a.currentTime=trackTime}
+   a.onplay=a.onpause=a.onended=toggle
+   a.ontimeupdate=()=>{if(a.isConnected)refresh()}
+   range.oninput=()=>{a.currentTime=Number(range.value);refresh()}
+ }
+ const report=[['Welche Nummer trägt das rosa Blatt?','K-641','K-614'],['Wie entstand der zweite Auftrag?','Fotoimport','Neue Lieferung'],['Was bedeutet die rote Mappe für den Auftrag?','Bezahlen','Stoppen']]
+ const pickButton=(k,t,selected,cls='')=>btn(k,t,'option '+cls+(selected?' chosen':''),`aria-pressed="${selected}"`)
+ function puzzle(){
+   if(!stage)return `<div class="nchoices">${entries.map(([k])=>pickButton('choose:'+k,k,g.choice===k)).join('')}</div>`
+   if(stage===1||stage===2){
+     const isTime=stage===2
+     return `<div class="pinbox">${isTime?'<b>23</b><i>:</i>':''}${[0,1,2,3].map(i=>(isTime&&i===2?'<i>:</i>':'')+`<span>${g.digits[i]||'–'}</span>`).join('')}</div>
+     <div class="pad">${[1,2,3,4,5,6,7,8,9,'C',0,'⌫'].map(k=>btn('digit:'+k,k,'keycap',k==='⌫'?'aria-label="Eine Ziffer löschen"':k==='C'?'aria-label="Alle Ziffern löschen"':'')).join('')}</div>`
+   }
+   if(stage===3)return `<div class="slotrow">${[0,1,2,3].map(i=>btn('unslot:'+i,'<span>'+(i+1)+'</span>'+(g.order[i]!=null?figure(g.order[i])+`<b>${names[g.order[i]]}</b>`:'<i>+</i>'),'slot',g.order[i]!=null?`aria-label="Platz ${i+1} leeren"`:'disabled')).join('')}</div>
+   <div class="nchoices">${names.map((n,i)=>btn('seat:'+i,figure(i)+n,'option seat',g.order.includes(i)?'disabled':'')).join('')}</div><p class="nsub">Tippe die Katzen der Reihe nach an. Tippe auf einen besetzten Platz, um ihn zu leeren.</p>`
+   return report.map(([q,...opts],i)=>`<div class="nreport">${q}<div class="nchoices">${opts.map((t,j)=>pickButton('answer:'+i+':'+j,t,g.answers[i]===j)).join('')}</div></div>`).join('')
+ }
+ function solution(){
+    return [g.choice,g.digits,g.digits,g.order.join(''),g.answers.join('')][stage]
+ }
+ const solutions=['A19','1736','4301','1023','101']
+ function updatePuzzle(repaint=false){
+   if(repaint)$('#puzzle').innerHTML=puzzle()
+   const checkBtn=$('[data-n="check"]')
+   checkBtn.disabled=solution().length!==solutions[stage].length&&!g.cleared
+   if(g.cleared){checkBtn.textContent='Zur nächsten Spur'}
+   $('#problem').textContent=''
+ }
+ function say(i){
+   const el=$('[data-n^="say:"]')
+   if(!el)return
+   if(voice){stopVoice();el.textContent='Vorlesen';playBed();return}
+   soundbed.pause()
+   const txt=new SpeechSynthesisUtterance(statements[i])
+   voice=txt;txt.lang='de-DE';txt.pitch=[1.29,.94,.84,.72][i];txt.rate=[1.04,1.12,.97,.86][i]
+   const voices=speechSynthesis.getVoices().filter(v=>v.lang.startsWith('de'))
+   if(voices.length)txt.voice=voices[i%voices.length]
+   txt.onend=txt.onerror=e=>{if(voice!==txt)return;voice=null;el.textContent=e.type==='error'?'Stimme nicht verfügbar':'Erneut vorlesen';playBed()}
+   el.textContent='Vorlesen stoppen'
+   speechSynthesis.speak(txt)
+ }
+ function showCat(i,interview=false){
+   let bios=['Succi sieht im Halbdunkel jede Bewegung. Besonders dann, wenn jemand eine Schublade mit Leckerlis öffnet.','Luzi kennt jeden Weg durch die Kanzlei. Sie trägt selbst zum Nachtdienst Smoking.','Fenri ist der Größte im Team. Er sortiert Papier mit den Zähnen und hält den Drucker für eine Art Vogel.','Simba bewacht die Ablage. Das tut er am liebsten mit geschlossenen Augen und vollem Körpereinsatz.']
+   openDlg(names[i],`${figure(i,'big')}<p class="quote">${interview?'„'+statements[i]+'“':bios[i]}</p>
+    ${interview&&'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window?btn('say:'+i,symbol('audio')+'Vorlesen','nsecondary wide'):''}
+    ${btn('close',interview?'Aussage notiert':'Schließen','nprimary wide')}`,interview?'Befragung · '+pad(i+1):'Die Belegbande · Steckbrief','catdlg')
+ }
+ function hintDialog(){
+   if(!g.hints[stage])g.hints[stage]=1
+   const n=g.hints[stage]
+   write()
+   $('[data-n="hint"]').innerHTML=symbol('lamp',16)+'Hinweis · '+n
+   openDlg('Hinweis '+n,clues[stage].slice(0,n).map(t=>`<p>${t}</p>`).join('')+(n<3?btn('more',n===2?'Lösung anzeigen':'Nächster Hinweis','nsecondary wide'):'')+btn('close','Weiter ermitteln','nprimary wide'),titles[stage]+' · '+n+'/3')
+ }
+ function noteBook(){
+   const solved=conclusions.slice(0,g.completed?4:g.step+Number(g.cleared))
+   const collected=solved.map(([a,b])=>`<details><summary>${a}</summary><p>${b}</p></details>`).join('')
+   openDlg('Deine Fallakte',`<div class="nlog">${collected}${g.seen.map(i=>`<details><summary>${things[i][0]}</summary><p>${things[i][2]}</p></details>`).join('')}${g.interviews.map(i=>`<details><summary>${names[i]}</summary><p>${statements[i]}</p></details>`).join('')}</div>
+   <label for="memo">Deine Notizen</label><textarea id="memo" rows="4" placeholder="Betrag, Uhrzeit, Verdacht …" maxlength="1600"></textarea><p class="fine">${storageOK?'Nur auf diesem Gerät gespeichert.':'Nur für diese Sitzung verfügbar.'}</p>
+   ${btn('close','Zurück','nprimary wide')}${btn('replay',symbol('reset',16)+'Diese Rolle neu starten','nlink')}`,`Fall 02 · ${label[mode]}`)
+   $('#memo').value=g.note
+ }
+ function success(){
+   const [a,b]=conclusions[stage]
+   openDlg(a,`<p>${b}</p>${btn('next',symbol('check')+'Weiter ermitteln','nprimary wide')}`,'Spur '+pad(stage+1)+' · Geklärt','resolved')
+ }
+ function verify(){
+   if(g.cleared){success();return}
+   if(solution().length!==solutions[stage].length)return
+   if(solution()!==solutions[stage]){
+     g.errors++;write();tone(false)
+     const err=$('#problem')
+     err.textContent=errors[stage]
+     err.scrollIntoView({block:'nearest'});return
+   }
+   stopMedia();tone()
+   if(stage===4){g.completed=true;write();ending();return}
+   g.cleared=true;write();updatePuzzle();success()
+ }
+
+
+ const hintCount=()=>g.hints.reduce((a,b)=>a+b,0)
+ const rank=()=>hintCount()===0&&g.errors===0?'Meisterdetektiv':hintCount()<=3?'Spürnase':'Ermittlungsteam'
+ function ending(){
+   hide();stopMedia();playBed();window.scrollTo(0,0)
+   app.className='night endgame'
+   app.innerHTML=head(true)+`<div class="nfinish"><div class="epilogue"><img src="morgen.webp" width="1360" height="907" alt="Fenri schläft mit dem Tischtennisball auf der roten Mappe. In Berlin geht die Sonne auf."><div class="photoNote">Berlin-Spandau, 07:12 Uhr</div></div><div>
+   ${tag('Fall gelöst · 286,40 € gerettet')}<h2>Fenri war’s.<br><em>Zum Glück.</em></h2>
+   <p>Der rosa Durchschlag von K-614 wurde als Foto ein zweites Mal eingelesen. Fenri schob ihn in die rote Stoppmappe. Du hast A19 rechtzeitig aus dem Zahlungslauf genommen.</p>
+   <p class="ink">„Ich wollte nur an den Ball.“</p>
+   <div class="nperf">${symbol('medal',32)}<div><b>${rank()}</b><small>${label[mode]} · ${hintCount()} ${hintCount()===1?'Hinweis':'Hinweise'} · ${g.errors} ${g.errors===1?'Fehlversuch':'Fehlversuche'}</small></div></div>
+   ${btn('reward',symbol('card')+'Ermittlerkarte erstellen','nprimary wide')}
+   <div class="nextras">${btn('share',symbol('share',17)+'Fall teilen','nlink')}${btn('replay',symbol('reset',16)+'Neu spielen','nlink')}${btn('leave','Fallauswahl','nlink')}</div></div></div>`
+ }
+ async function reward(){
+   openDlg('Ermittlerkarte','<p>Die Karte wird entwickelt …</p>','Fall 02 · Ohne Spoiler')
+   const cvs=document.createElement('canvas'),cx=cvs.getContext('2d')
+   cvs.width=1080;cvs.height=1350
+   const image=new Image();image.src='nacht.webp'
+   try{
+    await Promise.all([image.decode(),document.fonts.load('90px Bebas'),document.fonts.load('32px Mono')])
+    cx.fillStyle='#061316';cx.fillRect(0,0,1080,1350);cx.drawImage(image,0,0,1080,720)
+    const v=cx.createLinearGradient(0,450,0,725);v.addColorStop(0,'#06131600');v.addColorStop(1,'#061316')
+    cx.fillStyle=v;cx.fillRect(0,450,1080,290)
+    cx.fillStyle='#ffbe56';cx.font='36px Mono';cx.fillText('DIE BELEGBANDE   /   FALL 02',60,733)
+    cx.fillStyle='#fff0d4';cx.font='116px Bebas';cx.fillText('Die doppelte Rechnung',57,864,960)
+    cx.strokeStyle='#ffbe56';cx.lineWidth=3;cx.strokeRect(60,915,960,232)
+    cx.fillStyle='#ffbe56';cx.font='80px Bebas';cx.fillText(rank(),94,1015)
+    cx.fillStyle='#ffeaca';cx.font='32px Mono';cx.fillText(`${label[mode]}  /  ${hintCount()} ${hintCount()===1?'Tipp':'Tipps'}  /  ${g.errors} ${g.errors===1?'Fehlversuch':'Fehlversuche'}`,96,1091,875)
+    cx.font='39px Mono';cx.fillText('FALL GELÖST · BERLIN-SPANDAU',60,1232)
+    cx.font='28px Mono';cx.fillText(baseUrl.replace('https://',''),60,1290)
+    const uri=cvs.toDataURL('image/jpeg',.91)
+    let shareCard
+    if(navigator.canShare&&navigator.share&&cvs.toBlob){
+      try{
+       const blob=await new Promise(resolve=>cvs.toBlob(resolve,'image/jpeg',.91))
+       if(blob){
+        const files=[new File([blob],'Belegbande-Fall-02.jpg',{type:blob.type})]
+        if(navigator.canShare({files}))shareCard={files,title:'Meine Ermittlerkarte'}
+       }
+      }catch{}
+    }
+    if(!pop.open)return
+    openDlg('Akte geschlossen',`<img class="rewardpic" src="${uri}" alt="Spoilerfreie Ermittlerkarte mit dem Rang ${rank()}">${shareCard?btn('sharecard',symbol('share')+'Karte teilen','nprimary wide'):''}<a class="${shareCard?'nsecondary':'nprimary'} wide" download="Belegbande-Fall-02.jpg" href="${uri}">Karte speichern</a><p class="fine">Auf dem Handy kannst du das Bild auch gedrückt halten.</p>`,'Ermittlerkarte · Ohne Spoiler')
+    if(shareCard)pop.querySelector('[data-n="sharecard"]').onclick=async()=>{
+      try{await navigator.share(shareCard)}
+      catch(e){if(e.name!=='AbortError'&&pop.open&&pop.querySelector('.fine'))pop.querySelector('.fine').textContent='Speichere die Karte und teile sie aus deiner Fotomediathek.'}
+    }
+   }catch{openDlg('Dein Ergebnis',`<p>${rank()} · ${hintCount()} Hinweise · ${g.errors} Fehlversuche</p>`)}
+ }
+ function digit(k){
+   g.digits=k==='C'?'':k==='⌫'?g.digits.slice(0,-1):(g.digits+k).slice(0,4)
+   note(340+(Number(k)||0)*29,.09,.04)
+   updatePuzzle(true);write()
+ }
+ document.addEventListener('keydown',e=>{
+   if(!active||pop.open||!$('#puzzle')||![1,2].includes(stage)||e.ctrlKey||e.altKey||e.metaKey)return
+   if(/^\d$/.test(e.key)||e.key==='Backspace'){e.preventDefault();digit(e.key==='Backspace'?'⌫':e.key)}
+   if(e.key==='Enter'&&document.activeElement===document.body)verify()
+ })
+ document.addEventListener('input',e=>{
+   if(!active)return
+   const t=e.target
+   if(t.id==='memo')g.note=t.value
+   else if(t.id==='uv'){g.scan=+t.value;uvPaint()}
+   else if(/^pos[01]$/.test(t.id)){g.adjust[+t.id[3]]=+t.value;align()}
+   else return
+   write()
+ })
+ document.addEventListener('click',async e=>{
+   const el=e.target.closest('button[data-n]')
+   if(!el||!active||el.disabled)return
+   const [key,x,y]=el.dataset.n.split(':'),n=Number(x)
+   switch(key){
+     case 'sound':soundSwitch();break
+     case 'host':
+       mode=x
+       if(!get(x)){g=blank();write()}
+       navigate(x);break
+     case 'enter':navigate(x);break
+     case 'begin':g=blank();openCase();break
+     case 'leave':navigate('nacht');break
+     case 'classic':navigate('fall-'+(FILES.find(f=>readSave(f.id-1))?.id||1));break
+     case 'close':hide();break
+     case 'about':about();break
+     case 'duo':chooseDuo();break
+     case 'bio':showCat(n);break
+     case 'install':installPanel();break
+     case 'invite':share(other(x),app.classList.contains('launch'));break
+     case 'share':share('nacht');break
+     case 'copy':await copyLink();break
+     case 'send':
+      try{await navigator.share({title:'Die Belegbande',text:invitation==='nacht'?'Wer löst den Fall ohne Hilfe?':'Ermittle mit mir! Du übernimmst die Rolle „'+label[invitation]+'“.',url:baseUrl+'#'+invitation})}
+      catch(err){if(err.name!=='AbortError')await copyLink()}
+      break
+     case 'awards':navigate(roles.find(m=>get(m)?.completed));break
+     case 'reward':reward();break
+     case 'replay':
+       openDlg('Neu ermitteln?',`<p>Der Spielstand und die Notizen für „${label[mode]}“ werden auf diesem Gerät zurückgesetzt. Alle anderen Rollen bleiben erhalten.</p>${btn('reset','Neu beginnen','nprimary wide')}${btn('close','Abbrechen','nsecondary wide')}`)
+       break
+     case 'reset':g=blank();trackTime=0;openCase();break
+     case 'book':stopMedia();noteBook();break
+     case 'tab':if(n!==side){stopMedia();side=n;g.tab=n;write();board()}break
+     case 'inspect':
+       if(!g.seen.includes(n))g.seen.push(n)
+       write();$('#object').innerHTML=object();note(395,.11,.05)
+       openDlg(things[n][0],`<div class="nfragment part${n}"></div>`+documentCard(things[n][1],`<p>${things[n][2]}</p>`)+btn('close','Zurück zum Tisch','nprimary wide'),'Fundstück '+pad(n+1))
+       break
+     case 'talk':
+       if(!g.interviews.includes(n))g.interviews.push(n)
+       write();$('#object').innerHTML=object();showCat(n,true);break
+     case 'say':say(n);break
+     case 'month':g.month=(g.month+n+3)%3;write();$('#object').innerHTML=object();note(560,.07,.03);break
+     case 'flip':g.flipped=!g.flipped;write();$('#object').innerHTML=object();break
+     case 'play':{
+       const a=$('#tonband')
+       if(a.paused){try{await a.play()}catch{$('#transcript').open=true}}else a.pause()
+       break
+     }
+     case 'rewind':$('#tonband').currentTime=0;trackTime=0;break
+     case 'digit':digit(x);break
+     case 'choose':g.choice=x;updatePuzzle(true);write();break
+     case 'answer':g.answers[n]=+y;updatePuzzle(true);write();break
+     case 'seat':{
+       let free=[0,1,2,3].find(i=>g.order[i]==null)
+       if(free!=null&&!g.order.includes(n))g.order[free]=n
+       updatePuzzle(true);write();break
+     }
+     case 'unslot':g.order[n]=null;updatePuzzle(true);write();break
+     case 'hint':hintDialog();break
+     case 'more':g.hints[stage]=Math.min(3,g.hints[stage]+1);hintDialog();break
+     case 'check':verify();break
+     case 'next':
+       if(!g.cleared||g.step>=4)break
+       g.step++;g.cleared=false;g.tab=0;g.digits='';g.choice='';openCase();break
+   }
+ })
+ window.addEventListener('hashchange',route)
+ route()
+
+})();
+
+</script>
+</body></html>

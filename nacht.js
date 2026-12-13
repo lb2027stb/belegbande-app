@@ -94,7 +94,7 @@ const NightCase=(()=>{
   openDlg('So ermittelst du',`<p>Fünf Spuren führen durch die Nacht. Die Uhr gehört zur Geschichte. Du kannst dir Zeit lassen.</p>
   <h3>Allein</h3><p>Wechsle in jeder Runde zwischen Tatort und Archiv. Erst zusammen ergeben die Hinweise ein Bild.</p>
   <h3>Auf zwei Handys</h3><p>Wähle „Zu zweit“ und teile die zweite Rolle per Link oder QR-Code. Beschreibt euch eure Funde am Tisch oder am Telefon. Gebt die gleiche Lösung auf beiden Geräten ein.</p>
-  <p>Die Fallakte sammelt eure Ergebnisse. Spielstände und Notizen bleiben auf dem jeweiligen Gerät. Es gibt keinen automatischen Abgleich.</p>${btn('close','Verstanden','nprimary wide')}`,'Spandau bei Nacht')
+  <p>Die Fallakte sammelt eure Ergebnisse. Spielstände und Notizen bleiben auf dem jeweiligen Gerät. Es gibt keinen automatischen Abgleich.</p>${btn('close','Verstanden','nprimary wide')}`,'Spandau bei Nacht · Version 3.1')
  }
  function share(which,go=false){
    invitation=which

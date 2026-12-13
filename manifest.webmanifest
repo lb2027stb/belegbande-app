@@ -4,7 +4,7 @@
   "short_name":"Belegbande",
   "description":"Ermittle in zwei Kanzleikrimis aus Spandau. Allein oder gemeinsam auf zwei Geräten.",
   "lang":"de-DE","dir":"ltr",
-  "start_url":"./",
+  "start_url":"./spiel.html",
   "scope":"./",
   "display":"standalone",
   "background_color":"#051115",

@@ -86,6 +86,32 @@ async function requestInstall(){
  const event=installEvent;installEvent=null;
  try{await event.prompt();await event.userChoice;pop.close()}catch{installPanel()}
 }
-if('serviceWorker' in navigator&&location.protocol==='https:'){
- window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{}));
+if('serviceWorker' in navigator && (location.protocol==='https:' || ['localhost','127.0.0.1'].includes(location.hostname))){
+ const worker=navigator.serviceWorker;
+ let previous=worker.controller,refresh=false;
+ // Do not interrupt a case or a modal. Saves remain in the same origin.
+ const refreshHome=()=>{
+   if(refresh && !document.hidden && !pop.open && app.classList.contains('launch')){
+     refresh=false;
+     location.reload();
+   }
+ };
+ worker.addEventListener('controllerchange',()=>{
+   if(previous && previous!==worker.controller)refresh=true;
+   previous=worker.controller;
+   refreshHome();
+ });
+ window.addEventListener('load',async()=>{
+   try{
+     const registration=await worker.register('./sw.js',{updateViaCache:'none'});
+     const check=()=>{
+       if(document.hidden)return;
+       refreshHome();
+       if(navigator.onLine)registration.update().catch(()=>{});
+     };
+     document.addEventListener('visibilitychange',check);
+     window.addEventListener('online',check);
+     window.addEventListener('pageshow',e=>{if(e.persisted)check()});
+   }catch{}
+ });
 }

@@ -1,34 +1,72 @@
 'use strict';
 // Each release precaches just the game. The new worker takes over once all required assets are cached.
-const CACHE='belegbande-app-20261213-v3-1';
+const CACHE='belegbande-app-20261213-v3-2';
 const ASSETS=[
-  './','./index.html','./nacht.css','./nacht.js','./nacht.webp','./tatort.webp','./zeugen.webp','./morgen.webp','./nacht.png','./tatort.png','./archiv.png','./tonband.mp3','./nachtmusik.mp3','./spiel.js','./faelle.js','./app.js','./app.css',
+  './spiel.html','./belegbande.webmanifest','./nacht.css','./nacht.js','./nacht.webp','./tatort.webp','./zeugen.webp','./morgen.webp','./nacht.png','./tatort.png','./archiv.png','./tonband.mp3','./nachtmusik.mp3','./spiel.js','./faelle.js','./app.js','./app.css',
   './manifest.webmanifest','./cover.webp','./plakat.webp',
   './BebasNeue_400Regular.ttf','./DMMono_400Regular.ttf','./Caveat_400Regular.ttf',
   './DMSans_400Regular.ttf','./DMSans_700Bold.ttf',
   './icon-64.png','./icon-180.png','./icon-192.png','./icon-512.png',
   './fall-1.png','./fall-2.png','./fall-3.png'
 ];
-self.addEventListener('install', e => e.waitUntil((async()=>{
+const pathFor=file=>new URL(file,self.registration.scope);
+const pages=['./','./index.html','./spiel.html'].map(route=>pathFor(route).pathname);
+const entry=pathFor('./spiel.html').href;
+
+self.addEventListener('install', e=>e.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
-  await cache.addAll(ASSETS.map(url=>new Request(new URL(url,self.registration.scope),{cache:'reload'})));
+  // Cache a complete game before replacing the previous offline version.
+  await cache.addAll(ASSETS.map(file=>new Request(pathFor(file),{cache:'reload'})));
   await self.skipWaiting();
 })()));
+
 self.addEventListener('activate', e=>e.waitUntil((async()=>{
   const keys=await caches.keys();
-  await Promise.all(keys.filter(k=>k.startsWith('belegbande-app-')&&k!==CACHE).map(k=>caches.delete(k)));
+  const migrate=keys.includes('belegbande-app-20261213-v2-1');
   await self.clients.claim();
+  await Promise.all(keys.filter(k=>/^belegbande-app-20261213-v\d+-\d+$/.test(k)&&k!==CACHE).map(k=>caches.delete(k)));
+  // V2 had no update event handler. Only migrate the original unqualified home URL once.
+  if(migrate){
+    const windows=await self.clients.matchAll({type:'window'});
+    for(const w of windows){
+      if(w.url===self.registration.scope && w.visibilityState==='visible' && w.navigate)
+        w.navigate(entry).catch(()=>{});
+    }
+  }
 })()));
+
+async function currentPage(){
+  const cache=await caches.open(CACHE);
+  const local=await cache.match(entry);
+  const abort=new AbortController();
+  const timer=local ? setTimeout(()=>abort.abort(),3500) : null;
+  try{
+    const response=await fetch(entry,{cache:'no-store',signal:abort.signal});
+    if(response.ok && !response.redirected && response.headers.get('content-type')?.includes('text/html')){
+      const body=await response.clone().text();
+      if(body.includes('data-version=') && body.includes('</html>')){
+        await cache.put(entry,response.clone()).catch(()=>{});
+        return response;
+      }
+    }
+    return local||response;
+  }catch(err){
+    if(local)return local;
+    throw err;
+  }finally{if(timer)clearTimeout(timer)}
+}
 self.addEventListener('fetch', e=>{
   if(e.request.method!=='GET')return;
   const url=new URL(e.request.url);
   if(url.origin!==self.location.origin)return;
-  const asset=ASSETS.find(path=>new URL(path,self.registration.scope).pathname===url.pathname);
+  if(e.request.mode==='navigate' && pages.includes(url.pathname)){
+    e.respondWith(currentPage());return;
+  }
+  const asset=ASSETS.find(path=>pathFor(path).pathname===url.pathname);
   if(!asset)return;
   e.respondWith((async()=>{
     const cache=await caches.open(CACHE);
-    const cached=await cache.match(new URL(asset,self.registration.scope).href);
-    // Keep each offline resource inside the current version.
+    const cached=await cache.match(pathFor(asset).href);
     if(!cached)return fetch(e.request);
     const range=e.request.headers.get('range');
     if(range&&url.pathname.endsWith('.mp3')){
