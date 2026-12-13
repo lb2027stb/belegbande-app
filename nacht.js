@@ -87,14 +87,14 @@ const NightCase=(()=>{
    ${m?btn('enter:'+m,`${symbol('play',16)} Fortsetzen <small>${label[m]} · ${get(m).cleared?Math.min(get(m).step+2,5):get(m).step+1}/5</small>`,'nprimary wide'):''}
    <div class="nstart">${btn('enter:solo',symbol('glass')+(get('solo')?'Solofall':'Allein spielen'),m?'nsecondary':'nprimary')}${btn('duo',symbol('duo')+'Zu zweit','nsecondary')}</div>
    <div class="nextras">${!standalone()?btn('install',symbol('phone',17)+'Als App installieren','nlink'):''}${done?btn('awards',symbol('medal',17)+'Ergebnis','nlink'):btn('about',symbol('book',17)+'Spielregeln','nlink')}</div></div>
-   <div class="nrail">${btn('classic',`<img src="cover.webp" alt=""><span><small>Fall 01 &nbsp; / &nbsp; ${old>=0?'Spielstand vorhanden':'3–5 Min.'}</small><strong>Der fehlende Beleg</strong></span>${symbol('right',22)}`,'nclassic')}
+   <div class="nrail"><div class="nfiles"><a class="nclassic simbaTeaser" href="simba.html"><img src="simba-mini.webp" alt=""><span><small>${symbol('star',14)} Sonderfall · Solo</small><strong>Simba und der Stern im Fell</strong></span>${symbol('right',22)}</a>${btn('classic',`<img src="cover.webp" alt=""><span><small>Fall 01 &nbsp; / &nbsp; ${old>=0?'Spielstand vorhanden':'3–5 Min.'}</small><strong>Der fehlende Beleg</strong></span>${symbol('right',22)}`,'nclassic')}</div>
    <div class="cast">${names.map((n,i)=>btn('bio:'+i,figure(i)+n,'castItem')).join('')}</div></div>`
  }
  function about(){
   openDlg('So ermittelst du',`<p>Fünf Spuren führen durch die Nacht. Die Uhr gehört zur Geschichte. Du kannst dir Zeit lassen.</p>
   <h3>Allein</h3><p>Wechsle in jeder Runde zwischen Tatort und Archiv. Erst zusammen ergeben die Hinweise ein Bild.</p>
   <h3>Auf zwei Handys</h3><p>Wähle „Zu zweit“ und teile die zweite Rolle per Link oder QR-Code. Beschreibt euch eure Funde am Tisch oder am Telefon. Gebt die gleiche Lösung auf beiden Geräten ein.</p>
-  <p>Die Fallakte sammelt eure Ergebnisse. Spielstände und Notizen bleiben auf dem jeweiligen Gerät. Es gibt keinen automatischen Abgleich.</p>${btn('close','Verstanden','nprimary wide')}`,'Spandau bei Nacht · Version 3.1')
+  <p>Die Fallakte sammelt eure Ergebnisse. Spielstände und Notizen bleiben auf dem jeweiligen Gerät. Es gibt keinen automatischen Abgleich.</p>${btn('close','Verstanden','nprimary wide')}`,'Spandau bei Nacht · Version 3.2')
  }
  function share(which,go=false){
    invitation=which
@@ -332,6 +332,7 @@ const NightCase=(()=>{
    let bios=['Succi sieht im Halbdunkel jede Bewegung. Besonders dann, wenn jemand eine Schublade mit Leckerlis öffnet.','Luzi kennt jeden Weg durch die Kanzlei. Sie trägt selbst zum Nachtdienst Smoking.','Fenri ist der Größte im Team. Er sortiert Papier mit den Zähnen und hält den Drucker für eine Art Vogel.','Simba bewacht die Ablage. Das tut er am liebsten mit geschlossenen Augen und vollem Körpereinsatz.']
    openDlg(names[i],`${figure(i,'big')}<p class="quote">${interview?'„'+statements[i]+'“':bios[i]}</p>
     ${interview&&'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window?btn('say:'+i,symbol('audio')+'Vorlesen','nsecondary wide'):''}
+    ${!interview&&i===3?'<a class="nsecondary wide" href="simba.html">Simbas Abenteuer spielen</a>':''}
     ${btn('close',interview?'Aussage notiert':'Schließen','nprimary wide')}`,interview?'Befragung · '+pad(i+1):'Die Belegbande · Steckbrief','catdlg')
  }
  function hintDialog(){

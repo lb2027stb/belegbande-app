@@ -1,7 +1,8 @@
 'use strict';
 // Each release precaches just the game. The new worker takes over once all required assets are cached.
-const CACHE='belegbande-app-20261213-v3-2';
+const CACHE='belegbande-app-20261213-v3-5';
 const ASSETS=[
+  './simba-himmel.webp', './simba-icon.png', './simba-lied.webp', './simba-mini.webp', './simba-nah.webp', './simba-reise.webp', './simba-sprung.webp', './simba-traum.webp', './simba.css', './simba.html', './simba.jpg', './simba.js', './sternenlied.mp3',
   './spiel.html','./belegbande.webmanifest','./nacht.css','./nacht.js','./nacht.webp','./tatort.webp','./zeugen.webp','./morgen.webp','./nacht.png','./tatort.png','./archiv.png','./tonband.mp3','./nachtmusik.mp3','./spiel.js','./faelle.js','./app.js','./app.css',
   './manifest.webmanifest','./cover.webp','./plakat.webp',
   './BebasNeue_400Regular.ttf','./DMMono_400Regular.ttf','./Caveat_400Regular.ttf',
@@ -35,17 +36,17 @@ self.addEventListener('activate', e=>e.waitUntil((async()=>{
   }
 })()));
 
-async function currentPage(){
+async function currentPage(target=entry){
   const cache=await caches.open(CACHE);
-  const local=await cache.match(entry);
+  const local=await cache.match(target);
   const abort=new AbortController();
   const timer=local ? setTimeout(()=>abort.abort(),3500) : null;
   try{
-    const response=await fetch(entry,{cache:'no-store',signal:abort.signal});
+    const response=await fetch(target,{cache:'no-store',signal:abort.signal});
     if(response.ok && !response.redirected && response.headers.get('content-type')?.includes('text/html')){
       const body=await response.clone().text();
       if(body.includes('data-version=') && body.includes('</html>')){
-        await cache.put(entry,response.clone()).catch(()=>{});
+        await cache.put(target,response.clone()).catch(()=>{});
         return response;
       }
     }
@@ -61,6 +62,9 @@ self.addEventListener('fetch', e=>{
   if(url.origin!==self.location.origin)return;
   if(e.request.mode==='navigate' && pages.includes(url.pathname)){
     e.respondWith(currentPage());return;
+  }
+  if(e.request.mode==='navigate' && url.pathname===pathFor('./simba.html').pathname){
+    e.respondWith(currentPage(pathFor('./simba.html').href));return;
   }
   const asset=ASSETS.find(path=>pathFor(path).pathname===url.pathname);
   if(!asset)return;

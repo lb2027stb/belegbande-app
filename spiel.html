@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de" data-version="3.1">
+<html lang="de" data-version="3.2">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Die Belegbande · Die doppelte Rechnung</title>
@@ -506,6 +506,31 @@ body:has(dialog[open]){overflow:hidden}
 }
 
 
+.nfiles{display:grid;grid-template-columns:1fr 1fr;width:min(56vw,850px);gap:12px}
+.nfiles .nclassic{min-width:0;width:100%;gap:11px;padding:8px 11px 8px 8px}
+.nfiles .nclassic strong{display:block;font-size:clamp(20px,1.63vw,25px)}
+.nfiles .nclassic small{font-size:11px}
+.nfiles .nclassic img{width:63px;height:60px}
+.simbaTeaser{color:#fff3dd;text-decoration:none;background:linear-gradient(112deg,#302841,#14223a);border:1px solid #e8b96088}
+.simbaTeaser:hover{border-color:var(--accent)}
+.simbaTeaser small,.simbaTeaser>svg{color:#ffdc95}
+.simbaTeaser small svg{margin-right:3px;fill:#ffd487}
+.catdlg a.nsecondary{text-decoration:none;display:flex;justify-content:center;align-items:center}
+@media(min-width:901px){
+ .nrail{flex-wrap:wrap}
+ .nfiles{flex:1;min-width:550px;max-width:870px}
+ .nrail .cast{gap:1.55vw}
+ .nrail .castItem{flex-direction:column;gap:6px;font-size:12px}
+ .nrail .castItem .nf{width:clamp(38px,3.8vw,60px)}
+ .nhero{margin-block:2.7vh 2vh}
+}
+@media(max-width:900px){
+ .nfiles{width:100%;grid-template-columns:1fr}
+ .nfiles .nclassic strong{font-size:clamp(20px,5.9vw,25px)}
+ .nfiles .nclassic small{letter-spacing:.045em}
+ .nfiles .nclassic img{width:58px;height:56px}
+}
+
 </style>
 </head>
 <body><main id="app"><noscript>Bitte aktiviere JavaScript, um die Belegbande zu spielen.</noscript></main>
@@ -893,14 +918,14 @@ const NightCase=(()=>{
    ${m?btn('enter:'+m,`${symbol('play',16)} Fortsetzen <small>${label[m]} · ${get(m).cleared?Math.min(get(m).step+2,5):get(m).step+1}/5</small>`,'nprimary wide'):''}
    <div class="nstart">${btn('enter:solo',symbol('glass')+(get('solo')?'Solofall':'Allein spielen'),m?'nsecondary':'nprimary')}${btn('duo',symbol('duo')+'Zu zweit','nsecondary')}</div>
    <div class="nextras">${!standalone()?btn('install',symbol('phone',17)+'Als App installieren','nlink'):''}${done?btn('awards',symbol('medal',17)+'Ergebnis','nlink'):btn('about',symbol('book',17)+'Spielregeln','nlink')}</div></div>
-   <div class="nrail">${btn('classic',`<img src="cover.webp" alt=""><span><small>Fall 01 &nbsp; / &nbsp; ${old>=0?'Spielstand vorhanden':'3–5 Min.'}</small><strong>Der fehlende Beleg</strong></span>${symbol('right',22)}`,'nclassic')}
+   <div class="nrail"><div class="nfiles"><a class="nclassic simbaTeaser" href="simba.html"><img src="simba-mini.webp" alt=""><span><small>${symbol('star',14)} Sonderfall · Solo</small><strong>Simba und der Stern im Fell</strong></span>${symbol('right',22)}</a>${btn('classic',`<img src="cover.webp" alt=""><span><small>Fall 01 &nbsp; / &nbsp; ${old>=0?'Spielstand vorhanden':'3–5 Min.'}</small><strong>Der fehlende Beleg</strong></span>${symbol('right',22)}`,'nclassic')}</div>
    <div class="cast">${names.map((n,i)=>btn('bio:'+i,figure(i)+n,'castItem')).join('')}</div></div>`
  }
  function about(){
   openDlg('So ermittelst du',`<p>Fünf Spuren führen durch die Nacht. Die Uhr gehört zur Geschichte. Du kannst dir Zeit lassen.</p>
   <h3>Allein</h3><p>Wechsle in jeder Runde zwischen Tatort und Archiv. Erst zusammen ergeben die Hinweise ein Bild.</p>
   <h3>Auf zwei Handys</h3><p>Wähle „Zu zweit“ und teile die zweite Rolle per Link oder QR-Code. Beschreibt euch eure Funde am Tisch oder am Telefon. Gebt die gleiche Lösung auf beiden Geräten ein.</p>
-  <p>Die Fallakte sammelt eure Ergebnisse. Spielstände und Notizen bleiben auf dem jeweiligen Gerät. Es gibt keinen automatischen Abgleich.</p>${btn('close','Verstanden','nprimary wide')}`,'Spandau bei Nacht · Version 3.1')
+  <p>Die Fallakte sammelt eure Ergebnisse. Spielstände und Notizen bleiben auf dem jeweiligen Gerät. Es gibt keinen automatischen Abgleich.</p>${btn('close','Verstanden','nprimary wide')}`,'Spandau bei Nacht · Version 3.2')
  }
  function share(which,go=false){
    invitation=which
@@ -1138,6 +1163,7 @@ const NightCase=(()=>{
    let bios=['Succi sieht im Halbdunkel jede Bewegung. Besonders dann, wenn jemand eine Schublade mit Leckerlis öffnet.','Luzi kennt jeden Weg durch die Kanzlei. Sie trägt selbst zum Nachtdienst Smoking.','Fenri ist der Größte im Team. Er sortiert Papier mit den Zähnen und hält den Drucker für eine Art Vogel.','Simba bewacht die Ablage. Das tut er am liebsten mit geschlossenen Augen und vollem Körpereinsatz.']
    openDlg(names[i],`${figure(i,'big')}<p class="quote">${interview?'„'+statements[i]+'“':bios[i]}</p>
     ${interview&&'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window?btn('say:'+i,symbol('audio')+'Vorlesen','nsecondary wide'):''}
+    ${!interview&&i===3?'<a class="nsecondary wide" href="simba.html">Simbas Abenteuer spielen</a>':''}
     ${btn('close',interview?'Aussage notiert':'Schließen','nprimary wide')}`,interview?'Befragung · '+pad(i+1):'Die Belegbande · Steckbrief','catdlg')
  }
  function hintDialog(){
