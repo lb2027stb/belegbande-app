@@ -20,7 +20,7 @@ const svg=(k,w=20)=>'<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill=
 let act=0,choice=-1,misses=0,helped=new Set(),ctx,sound=false,theme,round=fileFromURL();
 const icon=(k,t,fn)=>'<button aria-label="'+t+'" class="icon" onclick="'+fn+'()">'+svg(k)+'<span>'+t+'</span></button>';
 function header(){
- return '<header><div class="brand">'+svg('paw')+(act?'Die Belegbande':'Spandau bei Nacht')+'</div><div class="controls">'+(act?icon('home','Startseite','home'):'')+icon('image','Plakat','poster')+'<div id="audio">'+audioButton()+'</div></div></header>'
+ return '<header><div class="brand">'+svg('paw')+(act?'Die Belegbande':'Fall 01')+'</div><div class="controls">'+(act?icon('home','Startseite','home'):icon('home','Fallauswahl','seasonHome'))+icon('image','Plakat','poster')+'<div id="audio">'+audioButton()+'</div></div></header>'
 }
 const audioButton=()=>icon(sound?'on':'off',sound?'Ton an':'Ton aus','volume');
 function note(hz,dur=.15,vol=.08,delay=0,wave='sine'){
@@ -57,7 +57,7 @@ function home(){
  const savedLinks=FILES.map((f,i)=>i===round||!readSave(i)?'':'<button class="plain" onclick="resumeCase('+i+')">Variante '+f.id+' fortsetzen</button>').join('');
  const install=standalone()?'':'<button class="install" onclick="installPanel()">'+svg('phone',18)+'Als App installieren</button>';
  app.innerHTML=header()+'<div class="still"><img src="cover.webp" fetchpriority="high" alt="Succi, Luzi, Fenri und Simba zwischen den Kanzleiakten"></div>'+
- '<section class="intro"><div class="mini">Ein Kanzleikrimi in drei Akten</div><h1><span>Die</span> Belegbande</h1><p>Vier Katzen, acht Zahlungen und ein verschwundener Beleg. Wer hat ihn aus dem Scanner gefischt?</p>'+
+ '<section class="intro"><div class="mini">Fall 01 · Der fehlende Beleg</div><h1><span>Die</span> Belegbande</h1><p>Vier Katzen, acht Zahlungen und ein verschwundener Beleg. Wer hat ihn aus dem Scanner gefischt?</p>'+
  (mark?'<div class="saved">Akt '+['','I','II','III'][mark.act]+' von III · '+(storageOK?'Spielstand gespeichert':'Diese Sitzung')+'<button class="plain" onclick="restart()">Neu starten</button></div>':'')+
  '<div class="home-actions"><button class="main" onclick="start()">'+svg('glass',22)+(mark?'Weiterspielen':'Ermittlung starten')+'</button>'+
  '<button class="share-btn" onclick="sharePanel()">'+svg('share',19)+'Teilen</button></div>'+
@@ -77,10 +77,10 @@ function nextCase(){
 }
 function resumeCase(index){
  round=index;
- history.replaceState(null,'',location.pathname+(round?'#fall-'+FILES[round].id:''));
+ history.replaceState(null,'',location.pathname+'#fall-'+FILES[round].id);
  start()
 }
-window.addEventListener('hashchange',()=>{round=fileFromURL();home()});
+
 function voucher(){
  return '<div class="cols"><div><div class="paper"><div class="row"><h3>Rechenrolle</h3><span class="note">Blatt 01</span></div><div class="line note"><span>Abgänge in €</span><span>Pos. 01–08</span></div><div class="ticket">'+tape.map((n,i)=>'<button data-answer="'+i+'" aria-pressed="false" onclick="pick('+i+')"><span>0'+(i+1)+'</span>'+money(n)+'</button>').join('')+'</div><div class="row line"><span>Summe</span><b>'+money(tape.reduce((a,b)=>a+b))+' €</b></div></div></div>'+
  '<div><div class="sect">'+svg('paper',24)+'Belege im Ordner</div><p class="muted">Tippe zugeordnete Belege zum Abhaken an.</p><div class="vouchers">'+slips.map(([n,v])=>'<button class="voucher" aria-pressed="false" onclick="tick(this)"><small>'+n+'</small>'+money(v)+' €</button>').join('')+'</div><div class="row" style="margin-top:13px;font-size:15px;color:var(--low)"><span>Abgehakt</span><span id="sum">0 von 8</span></div></div></div>'
@@ -135,6 +135,5 @@ function check(){
 }
 function finish(){
  const story=['Succi hat ihn in der Schublade unter dem Stempelkissen verstaut.','Luzi hat den Beleg unter den Tischtennisball geschoben. Als der Ball wegrollt, kommt das Original zum Vorschein.','','Simba hat ihn als Kopfkissen benutzt. Unter dem flauschigen Kinn liegt das Original.'];
- app.innerHTML=header()+'<section class="finish"><img src="plakat.webp" alt="Die Belegbande"><div><div class="mini">Fall gelöst · '+time(clock)+' Uhr</div><h2>'+names[culprit]+' war’s.</h2><p>'+story[culprit]+'</p><p>'+names[culprit]+' und '+names[other]+' widersprechen sich. Genau eine der beiden Aussagen ist die Lüge. Also sagt '+names[witness]+' die Wahrheit und überführt '+names[culprit]+'.</p><p style="font:30px/1.1 Hand;color:var(--gold)">„Den Beleg habe ich doch längst eingereicht.“</p><div class="counter">Variante '+FILES[round].id+' · '+helped.size+(helped.size===1?' Hinweis':' Hinweise')+' · '+misses+(misses===1?' Fehlversuch':' Fehlversuche')+'</div><button class="main" onclick="sharePanel()">'+svg('share')+'Fall teilen</button><button class="share-btn" onclick="nextCase()">'+svg('reset')+'Nächste Fallvariante</button><button class="hint" onclick="home()">Zur Startseite</button></div></section>';
+ app.innerHTML=header()+'<section class="finish"><img src="plakat.webp" alt="Die Belegbande"><div><div class="mini">Fall gelöst · '+time(clock)+' Uhr</div><h2>'+names[culprit]+' war’s.</h2><p>'+story[culprit]+'</p><p>'+names[culprit]+' und '+names[other]+' widersprechen sich. Genau eine der beiden Aussagen ist die Lüge. Also sagt '+names[witness]+' die Wahrheit und überführt '+names[culprit]+'.</p><p style="font:30px/1.1 Hand;color:var(--gold)">„Den Beleg habe ich doch längst eingereicht.“</p><div class="counter">Variante '+FILES[round].id+' · '+helped.size+(helped.size===1?' Hinweis':' Hinweise')+' · '+misses+(misses===1?' Fehlversuch':' Fehlversuche')+'</div><button class="main" onclick="sharePanel()">'+svg('share')+'Fall teilen</button><button class="share-btn" onclick="nextCase()">'+svg('reset')+'Nächste Fallvariante</button><button class="hint" onclick="home()">Zur Startseite</button> <button class="hint" onclick="seasonHome()">Weiter zu Fall 02</button></div></section>';
 }
-home()

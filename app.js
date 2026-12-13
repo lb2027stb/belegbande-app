@@ -1,6 +1,6 @@
 'use strict';
 const baseUrl=document.querySelector('meta[property="og:url"]').content;
-const linkTo=idx=>baseUrl+(idx>0?'#fall-'+FILES[idx].id:'');
+const linkTo=idx=>baseUrl+'#fall-'+FILES[idx].id;
 const fileFromURL=()=>Math.max(0,FILES.findIndex(f=>location.hash==='#fall-'+f.id));
 const key=idx=>'belegbande:v2:'+FILES[idx].id;
 const savedGames=new Map();
